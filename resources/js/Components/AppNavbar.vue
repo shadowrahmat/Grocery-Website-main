@@ -1,5 +1,5 @@
 <template>
-  <div class="fixed top-0 left-0 right-0 z-50">
+  <div ref="navContainerRef" class="fixed top-0 left-0 right-0 z-50">
 
     <!-- Announcement Bar -->
     <div v-if="showAnnouncement" class="relative bg-primary text-white text-sm py-2 px-4 text-center">
@@ -27,16 +27,19 @@
 
     <!-- Floating Nav Card -->
     <div class="px-3 sm:px-5 lg:px-8 pt-2.5 pb-2">
-      <nav class="max-w-7xl mx-auto bg-white rounded-2xl transition-shadow duration-300"
+      <nav class="max-w-7xl mx-auto rounded-2xl transition-all duration-500"
         :class="scrolled
-          ? 'shadow-[0_8px_32px_rgba(0,0,0,0.11)] border border-gray-100'
-          : 'shadow-[0_4px_16px_rgba(0,0,0,0.07)] border border-gray-100/80'">
+          ? 'backdrop-blur-2xl shadow-[0_8px_40px_rgba(0,0,0,0.13)]'
+          : 'backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.07)]'"
+        :style="scrolled
+          ? 'background: rgba(255,255,255,0.90); border: 1px solid rgba(255,255,255,0.55); box-shadow: 0 8px 40px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.95)'
+          : 'background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 4px 24px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.85)'">
 
         <div class="flex items-center gap-3 px-4 lg:px-5 h-[60px]">
 
           <!-- Logo -->
           <Link href="/" class="flex items-center shrink-0 mr-1">
-            <img src="/logo/logo.svg" alt="FreshMart" class="h-8 w-auto"/>
+            <img src="/logo/logo.svg" alt="FreshMart" class="h-8 w-auto logo-animated"/>
           </Link>
 
           <!-- Search bar (md+) with live dropdown -->
@@ -127,11 +130,10 @@
           </div>
 
           <!-- Nav links (xl+) -->
-          <div class="hidden xl:flex items-center ml-auto">
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/shop">Shop</NavLink>
-            <NavLink href="/about">About</NavLink>
-            <NavLink href="/contact">Contact</NavLink>
+          <div class="hidden xl:flex items-center gap-0.5 ml-auto">
+            <Link href="/" class="glass-nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-charcoal hover:text-primary transition-all duration-200 hover:bg-primary/5">Home</Link>
+            <Link href="/shop" class="glass-nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-charcoal hover:text-primary transition-all duration-200 hover:bg-primary/5">Shop</Link>
+            <Link href="/contact" class="glass-nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-charcoal hover:text-primary transition-all duration-200 hover:bg-primary/5">Contact</Link>
           </div>
 
           <!-- Right actions -->
@@ -171,6 +173,16 @@
                 class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-primary text-white text-[9px] rounded-full flex items-center justify-center font-bold px-0.5">
                 {{ $page.props.cart_count }}
               </span>
+            </button>
+
+            <!-- Hamburger menu (xl and below — nav links hidden) -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen"
+              class="xl:hidden p-2 rounded-xl hover:bg-mint transition-all ml-1"
+              :class="mobileMenuOpen ? 'text-primary bg-mint' : 'text-charcoal'">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path v-if="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
             </button>
 
             <!-- Logged-in user menu -->
@@ -277,6 +289,53 @@
         </Transition>
 
       </nav>
+
+      <!-- ── Mobile Navigation Menu ── -->
+      <Transition name="mobile-menu">
+        <div v-if="mobileMenuOpen" class="xl:hidden mt-2 rounded-2xl overflow-hidden"
+          style="background: rgba(255,255,255,0.97); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.55); box-shadow: 0 16px 50px rgba(0,0,0,0.15)">
+          <div class="p-3 space-y-0.5">
+            <Link href="/" @click="mobileMenuOpen=false"
+              class="flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-[15px] font-semibold text-charcoal hover:text-primary hover:bg-primary/5 transition-all">
+              <div class="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+              </div>
+              Home
+            </Link>
+            <Link href="/shop" @click="mobileMenuOpen=false"
+              class="flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-[15px] font-semibold text-charcoal hover:text-primary hover:bg-primary/5 transition-all">
+              <div class="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+              </div>
+              Shop
+            </Link>
+            <Link href="/contact" @click="mobileMenuOpen=false"
+              class="flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-[15px] font-semibold text-charcoal hover:text-primary hover:bg-primary/5 transition-all">
+              <div class="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              Contact
+            </Link>
+          </div>
+          <div class="border-t border-border mx-3 py-3">
+            <Link href="/shop" @click="mobileMenuOpen=false"
+              class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white transition-all"
+              style="background: linear-gradient(135deg, #2E9D63, #1B5E3B)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+              Shop Now — Fresh Groceries
+            </Link>
+          </div>
+        </div>
+      </Transition>
+
     </div>
   </div>
 
@@ -288,7 +347,6 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { Link, router } from '@inertiajs/vue3';
 import { useCartStore } from '@/Stores/cartStore';
-import NavLink from '@/Components/NavLink.vue';
 
 const cartStore = useCartStore();
 const scrolled = ref(false);
@@ -298,6 +356,8 @@ const searchResults = ref([]);
 const searchLoading = ref(false);
 const searchWrap = ref(null);
 const mobileSearchOpen = ref(false);
+const mobileMenuOpen = ref(false);
+const navContainerRef = ref(null);
 const userMenuOpen = ref(false);
 const userMenuRef = ref(null);
 const showAnnouncement = ref(true);
@@ -317,7 +377,10 @@ onUnmounted(() => {
   clearTimeout(searchTimer);
 });
 
-const handleScroll = () => { scrolled.value = window.scrollY > 10; };
+const handleScroll = () => {
+  scrolled.value = window.scrollY > 10;
+  if (mobileMenuOpen.value) mobileMenuOpen.value = false;
+};
 
 const onDocClick = (e) => {
   if (searchWrap.value && !searchWrap.value.contains(e.target)) {
@@ -325,6 +388,9 @@ const onDocClick = (e) => {
   }
   if (userMenuRef.value && !userMenuRef.value.contains(e.target)) {
     userMenuOpen.value = false;
+  }
+  if (navContainerRef.value && !navContainerRef.value.contains(e.target)) {
+    mobileMenuOpen.value = false;
   }
 };
 
@@ -372,8 +438,39 @@ const dismissAnnouncement = () => {
 .dropdown-enter-active, .dropdown-leave-active { transition: all 0.15s ease; }
 .dropdown-enter-from, .dropdown-leave-to { opacity: 0; transform: translateY(-6px) scale(0.97); }
 
+.mobile-menu-enter-active, .mobile-menu-leave-active {
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: top center;
+}
+.mobile-menu-enter-from, .mobile-menu-leave-to {
+  opacity: 0;
+  transform: scaleY(0.9) translateY(-6px);
+}
+
 .search-drop-enter-active, .search-drop-leave-active { transition: all 0.18s ease; }
 .search-drop-enter-from, .search-drop-leave-to { opacity: 0; transform: translateY(-4px); }
 
 .text-orange { color: var(--color-orange); }
+
+@keyframes logoGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(46,157,99,0.22)) brightness(1); }
+  50% { filter: drop-shadow(0 0 12px rgba(61,184,118,0.48)) brightness(1.05) saturate(1.12); }
+}
+.logo-animated { animation: logoGlow 4.5s ease-in-out infinite; }
+
+.glass-nav-link { position: relative; }
+.glass-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #2E9D63, #3DB876);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-nav-link:hover::after { transform: scaleX(1); }
 </style>

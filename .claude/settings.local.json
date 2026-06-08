@@ -10,7 +10,10 @@
       "Bash(Get-ChildItem -Path \"d:\\\\Grocery-Website-main\" -Recurse -Directory)",
       "Bash(Select-Object -ExpandProperty FullName)",
       "Bash(php artisan *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(Get-ChildItem -Path \"d:\\\\Grocery-Website-main\" -Directory)",
+      "Bash(Select-Object Name)",
+      "PowerShell(tree \"d:\\\\Grocery-Website-main\" -L 2 -A 2>&1)"
     ]
   }
 }

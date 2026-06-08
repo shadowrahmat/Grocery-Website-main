@@ -3,149 +3,168 @@
     <Head title="Fresh Groceries Delivered to Your Doorstep" />
 
     <!-- ═══════════════════════════════════════════════
-        HERO — Soft gradient, light & fresh
+        HERO — Liquid Glass Premium UI
     ═══════════════════════════════════════════════ -->
-    <section class="relative overflow-hidden" style="min-height: 82vh; display: flex; align-items: center; background: radial-gradient(ellipse at 5% 95%, rgba(134,239,172,0.45) 0%, transparent 48%), radial-gradient(ellipse at 95% 5%, rgba(253,224,71,0.28) 0%, transparent 48%), radial-gradient(ellipse at 80% 85%, rgba(252,211,77,0.18) 0%, transparent 42%), #f8fff9">
+    <section class="relative overflow-hidden" style="min-height: 100vh; margin-top: -84px; display: flex; align-items: center; background: linear-gradient(150deg, #071a10 0%, #0c2b18 40%, #0a2214 75%, #061510 100%)">
 
-      <!-- Subtle dot grid -->
-      <div class="absolute inset-0 opacity-[0.018] pointer-events-none"
-        style="background-image: radial-gradient(circle, #2E9D63 1.5px, transparent 1.5px); background-size: 36px 36px"></div>
+      <!-- Logo-matched green ambient glows -->
+      <div class="absolute pointer-events-none" style="top: -5%; right: 10%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(46,157,99,0.22), transparent); filter: blur(110px)"></div>
+      <div class="absolute pointer-events-none" style="bottom: 10%; left: -5%; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(29,100,58,0.2), transparent); filter: blur(90px)"></div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
-        <div class="grid lg:grid-cols-2 gap-10 xl:gap-16 items-center">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full" style="padding-top: 112px; padding-bottom: clamp(48px, 6vw, 80px)">
+        <div class="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
 
-          <!-- LEFT -->
-          <div class="relative z-10">
-            <!-- Fresh badge -->
-            <div class="inline-flex items-center gap-2 bg-white border border-emerald-200 text-emerald-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-7 shadow-sm">
-              <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2s4-3 8-4c0 0-4 0-6 2a4.5 4.5 0 010 4s2-3 5-3c0 0-4.5 3-6.5 7.5S9 20 9 20 12 11 17 8z"/>
-              </svg>
-              Fresh &amp; Healthy
+          <!-- LEFT CONTENT -->
+          <div class="relative z-10 text-center lg:text-left">
+
+            <!-- Badge -->
+            <div class="hero-anim-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-5 lg:mb-7"
+              style="background: rgba(46,157,99,0.12); border: 1px solid rgba(46,157,99,0.3); color: #4ade80">
+              <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+              Fresh · Premium · Daily
             </div>
 
             <!-- Headline -->
-            <h1 class="font-heading font-extrabold text-charcoal leading-[1.07] mb-5"
-              style="font-size: clamp(2.5rem, 5.5vw, 4.25rem)">
-              Fresh Groceries,<br>
-              <span class="hero-gradient-text">Delivered Daily</span>
+            <h1 class="hero-anim-2 font-heading font-bold text-white mb-4 lg:mb-5"
+              style="font-size: clamp(2.1rem, 8vw, 4rem); line-height: 1.08; letter-spacing: -0.02em">
+              Fresh Groceries<br>
+              <span class="liquid-gradient-text">Delivered Daily</span>
             </h1>
 
             <!-- Subtitle -->
-            <p class="text-muted text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
-              Get the freshest fruits, vegetables, and daily essentials delivered to your doorstep with love and care.
+            <p class="hero-anim-3 mb-6 lg:mb-9 mx-auto lg:mx-0 max-w-sm lg:max-w-md"
+              style="color: rgba(255,255,255,0.5); font-size: 0.9375rem; line-height: 1.7">
+              Farm-fresh produce and daily essentials delivered to your door — fast, reliable, and always fresh.
             </p>
 
             <!-- CTA Buttons -->
-            <div class="flex flex-col sm:flex-row gap-3.5 mb-10">
+            <div class="hero-anim-4 flex flex-row gap-2.5 mb-7 lg:mb-10 justify-center lg:justify-start">
               <Link href="/shop"
-                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-white font-bold rounded-2xl text-base transition-all duration-200 hover:-translate-y-0.5"
-                style="background: linear-gradient(135deg, #2E9D63 0%, #1B5E3B 100%); box-shadow: 0 10px 30px rgba(46,157,99,0.28)">
+                class="flex items-center justify-center gap-2 px-5 py-3 text-white font-bold rounded-xl text-sm transition-all duration-200 hover:-translate-y-0.5 flex-1 sm:flex-none sm:px-7"
+                style="background: #2E9D63; box-shadow: 0 4px 18px rgba(46,157,99,0.35); max-width: 180px">
                 Shop Now
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>
               </Link>
               <Link href="/shop"
-                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 border-2 font-bold rounded-2xl text-base transition-all duration-200 hover:bg-white bg-white/60"
-                style="border-color: rgba(46,157,99,0.35); color: var(--color-primary)">
-                Explore Categories
+                class="flex items-center justify-center gap-2 px-5 py-3 font-semibold rounded-xl text-sm text-white transition-all duration-200 hover:-translate-y-0.5 flex-1 sm:flex-none sm:px-7"
+                style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); max-width: 180px">
+                Explore
               </Link>
             </div>
 
-            <!-- 4 Trust badges -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div v-for="t in heroTrust" :key="t.title" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" :class="t.bg">
-                  <svg class="w-4 h-4" :class="t.color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <!-- Trust row — 4 items, 2×2 on mobile, row on desktop -->
+            <div class="hero-anim-5 grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-2.5 max-w-xs mx-auto lg:max-w-none lg:mx-0">
+              <div v-for="t in heroTrust" :key="t.title" class="flex items-center gap-2 justify-center lg:justify-start">
+                <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0" :class="t.bg">
+                  <svg class="w-3 h-3" :class="t.color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" :d="t.icon"/>
                   </svg>
                 </div>
-                <div>
-                  <p class="text-xs font-bold text-charcoal leading-tight">{{ t.title }}</p>
-                  <p class="text-[10px] text-muted leading-tight">{{ t.sub }}</p>
+                <span class="text-xs font-medium leading-tight" style="color: rgba(255,255,255,0.6)">{{ t.title }}</span>
+              </div>
+            </div>
+
+            <!-- MOBILE: 2×2 product grid (inside left column, below trust row) -->
+            <div v-if="popularProducts?.length" class="lg:hidden mt-8">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-[0.12em]" style="color: rgba(255,255,255,0.35)">Popular Now</span>
+                <Link href="/shop" class="text-[10px] font-bold uppercase tracking-wider" style="color: rgba(46,157,99,0.85)">All Products →</Link>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div v-for="product in popularProducts.slice(0, 4)" :key="product.id"
+                  class="cursor-pointer group rounded-2xl overflow-hidden relative"
+                  style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 4px 16px rgba(0,0,0,0.3)"
+                  @click="router.get(`/shop/${product.slug}`)">
+                  <!-- Image -->
+                  <div class="relative w-full flex items-center justify-center" style="height: 110px; background: rgba(255,255,255,0.03)">
+                    <img :src="product.featured_image_url || '/images/placeholder.jpg'"
+                      :alt="product.name"
+                      class="w-full h-full object-contain p-3 transition-transform duration-300 group-active:scale-95"/>
+                    <div v-if="product.discount_percent > 0"
+                      class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[9px] font-bold text-white leading-none"
+                      style="background: #ef4444">
+                      -{{ product.discount_percent }}%
+                    </div>
+                  </div>
+                  <!-- Info bar -->
+                  <div class="px-2.5 py-2" style="background: rgba(3,12,7,0.7); border-top: 1px solid rgba(255,255,255,0.06)">
+                    <p class="text-[11px] font-medium text-white/80 truncate mb-1.5 leading-tight">{{ product.name }}</p>
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-xs font-bold" style="color: #86efac">৳{{ product.sale_price || product.price }}</span>
+                      <button @click.stop="addToCart(product)" :disabled="adding === product.id"
+                        class="w-6 h-6 rounded-md flex items-center justify-center text-white disabled:opacity-50 shrink-0 transition-all active:scale-90"
+                        style="background: #2E9D63">
+                        <svg v-if="adding !== product.id" class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <svg v-else class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
+                          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
+
           </div>
 
-          <!-- RIGHT: 3 elegant product cards -->
-          <div v-if="popularProducts?.length" class="hidden lg:flex flex-col gap-4 justify-center">
+          <!-- RIGHT: Modern Bento Product Grid (Desktop only) -->
+          <div v-if="popularProducts?.length" class="hidden lg:grid gap-3" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 460px">
 
-            <!-- Section label -->
-            <div class="flex items-center justify-between mb-1">
-              <p class="text-xs font-bold uppercase tracking-widest text-muted">Popular Right Now</p>
-              <Link href="/shop" class="text-xs font-semibold text-primary hover:underline underline-offset-2">
-                View all →
-              </Link>
-            </div>
-
-            <!-- 3 cards -->
-            <div v-for="product in popularProducts.slice(0, 3)" :key="product.id"
-              class="flex items-center gap-4 bg-white rounded-2xl px-4 py-3.5 cursor-pointer group transition-all duration-200 hover:-translate-y-0.5"
-              style="box-shadow: 0 2px 16px rgba(46,157,99,0.07); border: 1px solid rgba(232,245,238,0.9)"
-              @click="router.get(`/shop/${product.slug}`)">
-
-              <!-- Product image -->
-              <div class="w-16 h-16 rounded-xl bg-[#f5fbf7] flex items-center justify-center shrink-0 overflow-hidden">
-                <img
-                  :src="product.featured_image_url || '/images/placeholder.jpg'"
-                  :alt="product.name"
-                  class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-
-              <!-- Info -->
-              <div class="flex-1 min-w-0">
-                <p class="font-semibold text-charcoal text-sm leading-snug line-clamp-1 group-hover:text-primary transition-colors">
-                  {{ product.name }}
-                </p>
-                <p v-if="product.unit" class="text-xs text-muted mt-0.5">{{ product.unit }}</p>
-                <div class="flex items-center gap-2 mt-1.5">
-                  <span class="text-sm font-bold text-primary">৳{{ product.sale_price || product.price }}</span>
-                  <span v-if="product.sale_price && product.sale_price < product.price"
-                    class="text-xs text-muted line-through">৳{{ product.price }}</span>
-                  <span v-if="product.discount_percent > 0"
-                    class="text-[10px] font-bold text-white px-1.5 py-0.5 rounded-full"
-                    style="background: var(--color-orange)">
-                    -{{ product.discount_percent }}%
-                  </span>
-                </div>
-              </div>
-
-              <!-- Add to cart -->
-              <button @click.stop="addToCart(product)" :disabled="adding === product.id"
-                class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 transition-all hover:scale-110 disabled:opacity-50"
-                style="background: linear-gradient(135deg, #2E9D63, #1B5E3B)">
-                <svg v-if="adding !== product.id" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-                </svg>
-                <svg v-else class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                </svg>
-              </button>
-            </div>
-
-            <!-- Delivery badge -->
-            <div class="flex items-center gap-3 bg-white rounded-2xl px-4 py-3 mt-1"
-              style="border: 1px solid rgba(232,245,238,0.9); box-shadow: 0 2px 12px rgba(46,157,99,0.06)">
-              <div class="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
-                    d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                </svg>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-charcoal">Express Delivery</p>
-                <p class="text-[10px] text-muted">Delivered to your door in 30 min</p>
-              </div>
-              <div class="ml-auto text-right">
-                <p class="text-xs font-bold text-primary">FREE</p>
-                <p class="text-[10px] text-muted">above ৳500</p>
+            <!-- Card 1 – spans full height (left column) -->
+            <div v-if="popularProducts[0]"
+              class="row-span-2 cursor-pointer group float-card-1 rounded-2xl overflow-hidden relative"
+              style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 4px 24px rgba(0,0,0,0.35); transition: transform 0.3s ease, box-shadow 0.3s ease"
+              @mouseenter="$event.currentTarget.style.transform='translateY(-4px)'; $event.currentTarget.style.boxShadow='0 16px 40px rgba(0,0,0,0.45)'"
+              @mouseleave="$event.currentTarget.style.transform=''; $event.currentTarget.style.boxShadow='0 4px 24px rgba(0,0,0,0.35)'"
+              @click="router.get(`/shop/${popularProducts[0].slug}`)">
+              <img :src="popularProducts[0].featured_image_url || '/images/placeholder.jpg'"
+                :alt="popularProducts[0].name"
+                class="w-full h-full object-contain p-8 transition-transform duration-500 group-hover:scale-105"/>
+              <div class="absolute bottom-0 left-0 right-0 px-4 py-3" style="background: linear-gradient(to top, rgba(6,21,14,0.85), transparent)">
+                <p class="text-white/80 text-xs font-medium truncate">{{ popularProducts[0].name }}</p>
+                <p class="font-semibold text-sm" style="color: #4ade80">৳{{ popularProducts[0].sale_price || popularProducts[0].price }}</p>
               </div>
             </div>
+
+            <!-- Card 2 – top right -->
+            <div v-if="popularProducts[1]"
+              class="cursor-pointer group float-card-2 rounded-2xl overflow-hidden relative"
+              style="background: rgba(46,157,99,0.08); border: 1px solid rgba(46,157,99,0.2); box-shadow: 0 4px 24px rgba(0,0,0,0.3); transition: transform 0.3s ease, box-shadow 0.3s ease"
+              @mouseenter="$event.currentTarget.style.transform='translateY(-4px)'; $event.currentTarget.style.boxShadow='0 16px 40px rgba(0,0,0,0.45)'"
+              @mouseleave="$event.currentTarget.style.transform=''; $event.currentTarget.style.boxShadow='0 4px 24px rgba(0,0,0,0.3)'"
+              @click="router.get(`/shop/${popularProducts[1].slug}`)">
+              <img :src="popularProducts[1].featured_image_url || '/images/placeholder.jpg'"
+                :alt="popularProducts[1].name"
+                class="w-full h-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"/>
+              <div class="absolute bottom-0 left-0 right-0 px-3 py-2.5" style="background: linear-gradient(to top, rgba(6,21,14,0.85), transparent)">
+                <p class="text-white/80 text-xs font-medium truncate">{{ popularProducts[1].name }}</p>
+                <p class="font-semibold text-xs" style="color: #4ade80">৳{{ popularProducts[1].sale_price || popularProducts[1].price }}</p>
+              </div>
+            </div>
+
+            <!-- Card 3 – bottom right -->
+            <div v-if="popularProducts[2]"
+              class="cursor-pointer group float-card-3 rounded-2xl overflow-hidden relative"
+              style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 4px 24px rgba(0,0,0,0.28); transition: transform 0.3s ease, box-shadow 0.3s ease"
+              @mouseenter="$event.currentTarget.style.transform='translateY(-4px)'; $event.currentTarget.style.boxShadow='0 16px 40px rgba(0,0,0,0.4)'"
+              @mouseleave="$event.currentTarget.style.transform=''; $event.currentTarget.style.boxShadow='0 4px 24px rgba(0,0,0,0.28)'"
+              @click="router.get(`/shop/${popularProducts[2].slug}`)">
+              <img :src="popularProducts[2].featured_image_url || '/images/placeholder.jpg'"
+                :alt="popularProducts[2].name"
+                class="w-full h-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"/>
+              <div class="absolute bottom-0 left-0 right-0 px-3 py-2.5" style="background: linear-gradient(to top, rgba(6,21,14,0.85), transparent)">
+                <p class="text-white/80 text-xs font-medium truncate">{{ popularProducts[2].name }}</p>
+                <p class="font-semibold text-xs" style="color: #4ade80">৳{{ popularProducts[2].sale_price || popularProducts[2].price }}</p>
+              </div>
+            </div>
+
           </div>
+
         </div>
       </div>
     </section>
@@ -153,7 +172,7 @@
     <!-- ═══════════════════════════════════════════════
         POPULAR PRODUCTS — Image carousel
     ═══════════════════════════════════════════════ -->
-    <section class="py-14 bg-white">
+    <section class="py-10 lg:py-14 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Section header -->
@@ -250,7 +269,7 @@
     <!-- ═══════════════════════════════════════════════
         BOTTOM STATS BAR
     ═══════════════════════════════════════════════ -->
-    <section class="py-10 bg-light-bg border-y border-border">
+    <section class="py-8 lg:py-10 bg-light-bg border-y border-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div v-for="stat in bottomStats" :key="stat.title"
@@ -274,9 +293,9 @@
     ═══════════════════════════════════════════════ -->
     <section class="bg-white border-b border-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-border">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px" style="background-color: var(--color-border, #e5e7eb)">
           <div v-for="feat in trustFeatures" :key="feat.title"
-            class="flex items-center gap-3.5 py-5 px-5 xl:px-8 hover:bg-light-bg transition-colors group">
+            class="flex items-center gap-3.5 py-5 px-4 sm:px-5 xl:px-8 hover:bg-light-bg transition-colors group bg-white">
             <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
               :class="feat.bg">
               <svg class="w-5 h-5" :class="feat.color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -295,9 +314,9 @@
     <!-- ═══════════════════════════════════════════════
         CATEGORIES
     ═══════════════════════════════════════════════ -->
-    <section class="py-20 bg-light-bg">
+    <section class="py-12 lg:py-20 bg-light-bg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-end justify-between mb-12">
+        <div class="flex items-end justify-between mb-8 lg:mb-12">
           <SectionHeader
             label="Categories"
             title="Explore Our Fresh Categories"
@@ -320,7 +339,7 @@
     <!-- ═══════════════════════════════════════════════
         PROMO BANNER
     ═══════════════════════════════════════════════ -->
-    <section class="relative overflow-hidden py-16"
+    <section class="relative overflow-hidden py-10 lg:py-16"
       style="background: linear-gradient(135deg, #1F1B24 0%, #0e2d1a 40%, #1B5E3B 100%)">
       <div class="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl opacity-20"
         style="background: radial-gradient(circle, #4ade80, transparent)"></div>
@@ -340,21 +359,21 @@
               Handpicked deals on the freshest produce. Limited quantities — shop before they're gone!
             </p>
           </div>
-          <div class="flex items-center gap-5">
-            <div class="flex gap-4">
+          <div class="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
+            <div class="flex gap-3 w-full sm:w-auto justify-center">
               <div v-for="deal in weeklyDeals" :key="deal.label"
-                class="flex flex-col items-center justify-center rounded-3xl border border-white/20 backdrop-blur-sm hover:-translate-y-1 transition-transform cursor-pointer"
-                :style="`background: ${deal.bg}; width: 90px; height: 90px`">
-                <span class="text-2xl font-display font-bold text-white leading-none">{{ deal.pct }}</span>
-                <span class="text-white/70 text-xs font-medium mt-0.5">OFF</span>
-                <span class="text-white/60 text-[10px] mt-1">{{ deal.label }}</span>
+                class="flex flex-col items-center justify-center rounded-2xl border border-white/20 backdrop-blur-sm hover:-translate-y-1 transition-transform cursor-pointer flex-1 sm:flex-none"
+                :style="`background: ${deal.bg}; min-width: 76px; height: 80px`">
+                <span class="text-xl font-display font-bold text-white leading-none">{{ deal.pct }}</span>
+                <span class="text-white/70 text-[10px] font-medium mt-0.5">OFF</span>
+                <span class="text-white/60 text-[9px] mt-0.5">{{ deal.label }}</span>
               </div>
             </div>
             <Link href="/shop"
-              class="inline-flex items-center gap-2 px-7 py-4 bg-white font-bold rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 text-base whitespace-nowrap"
+              class="flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 bg-white font-bold rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 text-sm whitespace-nowrap"
               style="color: var(--color-primary)">
               Shop Deals
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
               </svg>
             </Link>
@@ -366,14 +385,14 @@
     <!-- ═══════════════════════════════════════════════
         QUALITY PROMISE
     ═══════════════════════════════════════════════ -->
-    <section class="py-20 bg-light-bg">
+    <section class="py-12 lg:py-20 bg-light-bg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Our Promise"
           title="Freshness You Can Always Trust"
           description="Every item is carefully selected, quality-checked, hygienically packed, and delivered fresh."
         />
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 lg:mt-14">
           <div v-for="promise in qualityPromises" :key="promise.title"
             class="group text-center p-8 rounded-3xl bg-white border border-border hover:border-primary/20 transition-all duration-300 hover:-translate-y-2 shadow-card hover:shadow-card-hover relative overflow-hidden">
             <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl"
@@ -396,9 +415,9 @@
     <!-- ═══════════════════════════════════════════════
         NEW ARRIVALS
     ═══════════════════════════════════════════════ -->
-    <section v-if="newProducts?.length" class="py-20 bg-cream">
+    <section v-if="newProducts?.length" class="py-12 lg:py-20 bg-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-end justify-between mb-12">
+        <div class="flex items-end justify-between mb-8 lg:mb-12">
           <SectionHeader
             label="New Arrivals"
             title="Fresh Additions This Week"
@@ -421,20 +440,20 @@
     <!-- ═══════════════════════════════════════════════
         DELIVERY CTA
     ═══════════════════════════════════════════════ -->
-    <section class="py-20 relative overflow-hidden"
+    <section class="py-12 lg:py-20 relative overflow-hidden"
       style="background: linear-gradient(135deg, #0e1f14 0%, #1F1B24 50%, #1a2d1e 100%)">
       <div class="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-[0.12]"
         style="background: radial-gradient(circle, #4ade80, transparent)"></div>
       <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full blur-3xl opacity-[0.08]"
         style="background: radial-gradient(circle, #2E9D63, transparent)"></div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div>
-            <span class="inline-flex items-center gap-2 text-sm font-semibold text-green-400 bg-green-400/10 border border-green-400/20 px-4 py-1.5 rounded-full mb-6">
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-green-400 bg-green-400/10 border border-green-400/20 px-4 py-1.5 rounded-full mb-5">
               <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
               Fast Delivery
             </span>
-            <h2 class="text-4xl lg:text-5xl font-display font-bold text-white leading-tight mb-6">
+            <h2 class="text-3xl lg:text-5xl font-display font-bold text-white leading-tight mb-5 lg:mb-6">
               Fast & Reliable<br>
               <span style="background: linear-gradient(135deg, #86efac, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
                 Grocery Delivery
@@ -481,7 +500,7 @@
     <!-- ═══════════════════════════════════════════════
         BULK ORDER
     ═══════════════════════════════════════════════ -->
-    <section class="py-20 bg-beige relative overflow-hidden">
+    <section class="py-12 lg:py-20 bg-beige relative overflow-hidden">
       <div class="absolute inset-0 opacity-20 pointer-events-none"
         style="background: radial-gradient(ellipse at 25% 50%, rgba(46,157,99,0.15) 0%, transparent 60%)"></div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -510,14 +529,14 @@
     <!-- ═══════════════════════════════════════════════
         WHY CHOOSE US
     ═══════════════════════════════════════════════ -->
-    <section class="py-20 bg-light-bg">
+    <section class="py-12 lg:py-20 bg-light-bg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Why Us"
           title="Why Customers Choose Us"
           description="We deliver freshness, quality, and convenience right to your home — every single time."
         />
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8 lg:mt-14">
           <div v-for="(reason, i) in whyUs" :key="i"
             class="flex gap-4 p-6 rounded-3xl bg-white border border-border hover:border-primary/20 transition-all duration-300 hover:-translate-y-1 shadow-card hover:shadow-card-hover group">
             <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110" :class="reason.iconBg">
@@ -537,14 +556,14 @@
     <!-- ═══════════════════════════════════════════════
         TESTIMONIALS
     ═══════════════════════════════════════════════ -->
-    <section v-if="reviews?.length" class="py-20 bg-cream">
+    <section v-if="reviews?.length" class="py-12 lg:py-20 bg-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           label="Reviews"
           title="What Our Customers Say"
           description="Real stories from real shoppers who trust us with their daily groceries."
         />
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8 lg:mt-14">
           <TestimonialCard v-for="review in reviews" :key="review.id" :review="review" />
         </div>
       </div>
@@ -553,7 +572,7 @@
     <!-- ═══════════════════════════════════════════════
         APP DOWNLOAD
     ═══════════════════════════════════════════════ -->
-    <section class="py-20 relative overflow-hidden"
+    <section class="py-12 lg:py-20 relative overflow-hidden"
       style="background: linear-gradient(145deg, #0d1f14 0%, #1F1B24 50%, #0d1f14 100%)">
       <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-[0.12]"
         style="background: radial-gradient(circle, #4ade80, transparent)"></div>
@@ -562,10 +581,10 @@
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-14 items-center">
           <div>
-            <span class="inline-flex items-center gap-2 text-sm font-semibold text-green-400 bg-green-400/10 border border-green-400/20 px-4 py-1.5 rounded-full mb-6">
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-green-400 bg-green-400/10 border border-green-400/20 px-4 py-1.5 rounded-full mb-5">
               📱 Mobile App
             </span>
-            <h2 class="text-4xl lg:text-5xl font-display font-bold text-white leading-tight mb-5">
+            <h2 class="text-3xl lg:text-5xl font-display font-bold text-white leading-tight mb-4 lg:mb-5">
               Shop Smarter<br>
               <span style="background: linear-gradient(135deg, #86efac, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">On the Go</span>
             </h2>
@@ -582,7 +601,7 @@
                 {{ feat }}
               </li>
             </ul>
-            <div class="flex flex-col sm:flex-row gap-3.5">
+            <div class="flex flex-col sm:flex-row gap-3">
               <a href="#" class="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl border border-white/20 hover:border-white/40 transition-all hover:-translate-y-0.5"
                 style="background: rgba(255,255,255,0.07)">
                 <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
@@ -635,7 +654,7 @@
                   <div class="w-4 h-4 rounded bg-white/20"></div>
                 </div>
               </div>
-              <div class="absolute -right-5 top-20 bg-white rounded-2xl shadow-2xl px-3 py-2.5 flex items-center gap-2.5 w-44">
+              <div class="hidden sm:flex absolute -right-5 top-20 bg-white rounded-2xl shadow-2xl px-3 py-2.5 items-center gap-2.5 w-44">
                 <div class="w-7 h-7 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
                   <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -646,7 +665,7 @@
                   <p class="text-[9px] text-muted">Delivery in 45 min</p>
                 </div>
               </div>
-              <div class="absolute -left-6 bottom-24 bg-white rounded-2xl shadow-2xl px-3 py-2.5">
+              <div class="hidden sm:block absolute -left-6 bottom-24 bg-white rounded-2xl shadow-2xl px-3 py-2.5">
                 <p class="text-xs font-bold text-charcoal">4.9 ⭐</p>
                 <p class="text-[9px] text-muted">App Rating</p>
               </div>
@@ -765,6 +784,7 @@ const appFeatures = [
 </script>
 
 <style scoped>
+/* Keep for promo section usage */
 .hero-gradient-text {
   background: linear-gradient(135deg, #16a34a, #2E9D63, #22c55e);
   -webkit-background-clip: text;
@@ -772,22 +792,76 @@ const appFeatures = [
   background-clip: text;
 }
 
+/* Liquid glass hero gradient text */
+.liquid-gradient-text {
+  background: linear-gradient(135deg, #86efac 0%, #4ade80 35%, #2E9D63 65%, #22d3ee 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: liquidGradientShift 4s ease-in-out infinite;
+}
+@keyframes liquidGradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Hero staggered entrance */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-anim-1 { animation: fadeInUp 0.65s cubic-bezier(0.22,1,0.36,1) forwards; }
+.hero-anim-2 { animation: fadeInUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.12s forwards; opacity: 0; }
+.hero-anim-3 { animation: fadeInUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.24s forwards; opacity: 0; }
+.hero-anim-4 { animation: fadeInUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.36s forwards; opacity: 0; }
+.hero-anim-5 { animation: fadeInUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.50s forwards; opacity: 0; }
+
+/* Product card floating animations */
+@keyframes floatCard1 {
+  0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+  50%       { transform: translateY(-14px) rotate(0.5deg); }
+}
+@keyframes floatCard2 {
+  0%, 100% { transform: translateY(0px) rotate(0.8deg); }
+  50%       { transform: translateY(-10px) rotate(-0.6deg); }
+}
+@keyframes floatCard3 {
+  0%, 100% { transform: translateY(0px) rotate(-0.3deg); }
+  50%       { transform: translateY(-12px) rotate(0.4deg); }
+}
+.float-card-1 { animation: floatCard1 4.5s ease-in-out infinite; }
+.float-card-2 { animation: floatCard2 5.2s ease-in-out infinite 0.8s; }
+.float-card-3 { animation: floatCard3 4.0s ease-in-out infinite 1.6s; }
+
+/* Legacy float classes used in other sections */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  50%       { transform: translateY(-10px); }
 }
 @keyframes sparkle {
   0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
-  50% { opacity: 0.6; transform: scale(1.2) rotate(20deg); }
+  50%       { opacity: 0.6; transform: scale(1.2) rotate(20deg); }
 }
-
 .float-1 { animation: float 3.8s ease-in-out infinite; }
 .float-2 { animation: float 4.4s ease-in-out infinite 0.6s; }
 .float-3 { animation: float 3.6s ease-in-out infinite 1.2s; }
 .float-4 { animation: float 4.8s ease-in-out infinite 1.8s; }
 .float-5 { animation: float 4.0s ease-in-out infinite 0.9s; }
-
 .sparkle-1 { animation: sparkle 2.5s ease-in-out infinite; }
 .sparkle-2 { animation: sparkle 2s ease-in-out infinite 0.5s; }
 .sparkle-3 { animation: sparkle 3s ease-in-out infinite 1s; }
+
+/* Mobile product carousel – hide scrollbar */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Mobile carousel image hover scale */
+.group:hover .group-hover\:scale-108 { transform: scale(1.08); }
+
+/* Improve touch targets on mobile */
+@media (max-width: 1024px) {
+  .group-hover\:scale-108 { transition: transform 0.4s ease; }
+}
+
 </style>
