@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"d:\\\\Grocery Website\"; $response = Invoke-WebRequest -Uri \"http://127.0.0.1:8000/admin\" -MaximumRedirection 0 -ErrorAction SilentlyContinue; \"Status: $\\($response.StatusCode\\)\"; $response.Headers[\"Location\"])",
+      "PowerShell(Get-Process -Name \"httpd\",\"nginx\",\"php\",\"php-cgi\" -ErrorAction SilentlyContinue)",
+      "PowerShell(netstat -ano)",
+      "PowerShell(Get-Process -Id 46360 -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Process -Id 46360 2>&1)",
+      "PowerShell(Get-WmiObject Win32_Process -Filter \"ProcessId = 46360\")",
+      "PowerShell(cd \"d:\\\\Grocery Website\"; $env:COMPOSER_PROCESS_TIMEOUT=300; curl.exe -s -o - -w \"\\\\nHTTP_CODE:%{http_code}\" \"http://localhost:8080/admin\" 2>&1 | Select-Object -Last 3)",
+      "PowerShell(Stop-Process -Id 46360 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(\"Stopped old server\")"
+    ]
+  }
+}

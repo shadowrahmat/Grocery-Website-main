@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* Brand Colors */
+    --color-primary: #2E9D63;
+    --color-primary-dark: #1B5E3B;
+    --color-primary-light: #3DB876;
+    --color-mint: #DFF5E8;
+    --color-light-bg: #F7FBF8;
+    --color-cream: #FFFDF8;
+    --color-beige: #F5E9D7;
+    --color-charcoal: #1F1B24;
+    --color-muted: #6B6470;
+    --color-orange: #F29F3B;
+    --color-error: #D64545;
+    --color-success: #2E9D63;
+    --color-border: #E8F5EE;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply font-inter text-charcoal antialiased;
+        background-color: var(--color-light-bg);
+    }
+
+    h1, h2, h3 {
+        font-family: var(--font-heading);
+    }
+}
+
+@layer utilities {
+    .font-heading { font-family: var(--font-heading); }
+    .font-display { font-family: var(--font-display); }
+    .font-inter { font-family: var(--font-inter); }
+
+    .text-primary { color: var(--color-primary); }
+    .text-primary-dark { color: var(--color-primary-dark); }
+    .text-muted { color: var(--color-muted); }
+    .text-charcoal { color: var(--color-charcoal); }
+    .text-orange { color: var(--color-orange); }
+
+    .bg-primary { background-color: var(--color-primary); }
+    .bg-primary-dark { background-color: var(--color-primary-dark); }
+    .bg-mint { background-color: var(--color-mint); }
+    .bg-light-bg { background-color: var(--color-light-bg); }
+    .bg-cream { background-color: var(--color-cream); }
+    .bg-beige { background-color: var(--color-beige); }
+
+    .border-primary { border-color: var(--color-primary); }
+    .border-mint { border-color: var(--color-mint); }
+    .border-border { border-color: var(--color-border); }
+
+    .shadow-card {
+        box-shadow: 0 2px 16px 0 rgba(46, 157, 99, 0.08), 0 1px 4px 0 rgba(31, 27, 36, 0.04);
+    }
+
+    .shadow-card-hover {
+        box-shadow: 0 8px 32px 0 rgba(46, 157, 99, 0.16), 0 2px 8px 0 rgba(31, 27, 36, 0.08);
+    }
+
+    .gradient-primary {
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    }
+
+    .gradient-hero {
+        background: linear-gradient(135deg, #1B5E3B 0%, #2E9D63 50%, #3DB876 100%);
+    }
+
+    .gradient-mint {
+        background: linear-gradient(135deg, var(--color-mint) 0%, var(--color-light-bg) 100%);
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white transition-all duration-200;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(46, 157, 99, 0.35);
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-200 border-2;
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .btn-outline:hover {
+        background-color: var(--color-primary);
+        color: white;
+    }
+
+    .card {
+        @apply rounded-2xl bg-white border overflow-hidden transition-all duration-300;
+        border-color: var(--color-border);
+        box-shadow: 0 2px 16px 0 rgba(46, 157, 99, 0.06);
+    }
+
+    .card:hover {
+        box-shadow: 0 8px 32px 0 rgba(46, 157, 99, 0.14);
+        transform: translateY(-2px);
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-light-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-mint); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* Transitions */
+.page-enter-active, .page-leave-active {
+    transition: all 0.3s ease;
+}
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+}
+.page-leave-to {
+    opacity: 0;
+    transform: translateY(-8px);
+}

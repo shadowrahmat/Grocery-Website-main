@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"d:\\\\Grocery Website\\\\public\\\\images\" | Out-Null; Add-Type -AssemblyName System.Drawing; $bmp = New-Object System.Drawing.Bitmap\\(400,400\\); $g = [System.Drawing.Graphics]::FromImage\\($bmp\\); $g.Clear\\([System.Drawing.Color]::FromArgb\\(223,245,232\\)\\); $font = New-Object System.Drawing.Font\\('Arial', 20\\); $brush = New-Object System.Drawing.SolidBrush\\([System.Drawing.Color]::FromArgb\\(46,157,99\\)\\); $g.DrawString\\('No Image', $font, $brush, 140, 180\\); $bmp.Save\\('d:\\\\Grocery Website\\\\public\\\\images\\\\placeholder.jpg'\\); $g.Dispose\\(\\); $bmp.Dispose\\(\\); Write-Host 'Created')",
+      "Bash(composer require *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8000)",
+      "Bash(curl -s http://localhost:8000)",
+      "Bash(curl -s http://localhost:8000/shop)",
+      "Bash(curl -s http://localhost:8000/login)",
+      "Bash(Get-ChildItem -Path \"d:\\\\Grocery-Website-main\" -Recurse -Directory)",
+      "Bash(Select-Object -ExpandProperty FullName)"
+    ]
+  }
+}
