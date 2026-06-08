@@ -115,75 +115,81 @@
             </div>
           </div>
 
-          <!-- RIGHT: Category showcase cards -->
-          <div class="hidden lg:grid grid-cols-2 gap-4">
-            <!-- Card 1: Fresh Vegetables -->
-            <Link href="/shop?category=fresh-vegetables"
-              class="relative overflow-hidden rounded-3xl p-6 cursor-pointer group hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
-              style="background: linear-gradient(145deg, #14532d 0%, #166534 60%, #16a34a 100%); min-height: 240px">
-              <span class="absolute -bottom-6 -right-4 text-[8rem] opacity-20 group-hover:opacity-30 group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500 select-none leading-none">🥬</span>
-              <div class="relative">
-                <span class="text-5xl">🥬</span>
-                <h3 class="mt-3 font-heading font-bold text-white text-lg leading-tight">Fresh Vegetables</h3>
-                <p class="text-green-200/80 text-sm mt-1">Sourced daily from farms</p>
-                <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-green-100 bg-white/15 px-3 py-1.5 rounded-full">
-                  <span class="w-1.5 h-1.5 bg-green-300 rounded-full animate-pulse"></span>
-                  200+ varieties
-                </div>
+          <!-- RIGHT: Live popular product showcase -->
+          <div v-if="popularProducts?.length" class="hidden lg:flex flex-col gap-3">
+            <!-- Section label -->
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                <span class="text-white/65 text-xs font-bold uppercase tracking-widest">Popular Right Now</span>
               </div>
-            </Link>
+              <Link href="/shop"
+                class="flex items-center gap-1 text-white/50 hover:text-white text-xs font-semibold transition-colors">
+                View All
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </Link>
+            </div>
 
-            <!-- Card 2: Fresh Fruits (offset) -->
-            <Link href="/shop?category=fresh-fruits"
-              class="relative overflow-hidden rounded-3xl p-6 cursor-pointer group hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl mt-8"
-              style="background: linear-gradient(145deg, #7c2d12 0%, #9a3412 60%, #c2410c 100%); min-height: 200px">
-              <span class="absolute -bottom-6 -right-4 text-[8rem] opacity-20 group-hover:opacity-30 group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500 select-none leading-none">🍎</span>
-              <div class="relative">
-                <span class="text-5xl">🍎</span>
-                <h3 class="mt-3 font-heading font-bold text-white text-lg leading-tight">Fresh Fruits</h3>
-                <p class="text-orange-200/80 text-sm mt-1">Seasonal & sweet picks</p>
-                <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-orange-100 bg-white/15 px-3 py-1.5 rounded-full">
-                  <span class="w-1.5 h-1.5 bg-orange-300 rounded-full animate-pulse"></span>
-                  150+ varieties
-                </div>
-              </div>
-            </Link>
+            <!-- 2×2 staggered product card grid -->
+            <div class="grid grid-cols-2 gap-4">
+              <div v-for="(product, i) in popularProducts.slice(0, 4)" :key="product.id"
+                class="bg-white rounded-3xl overflow-hidden shadow-2xl group cursor-pointer hover:-translate-y-2 transition-all duration-300"
+                :class="{ 'mt-10': i === 1, 'mt-5': i === 3 }"
+                @click="router.get(`/shop/${product.slug}`)">
 
-            <!-- Card 3: Dairy -->
-            <Link href="/shop?category=dairy-eggs"
-              class="relative overflow-hidden rounded-3xl p-6 cursor-pointer group hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl"
-              style="background: linear-gradient(145deg, #0c4a6e 0%, #0369a1 60%, #0ea5e9 100%); min-height: 190px">
-              <span class="absolute -bottom-6 -right-4 text-[8rem] opacity-20 group-hover:opacity-30 group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500 select-none leading-none">🥛</span>
-              <div class="relative">
-                <span class="text-5xl">🥛</span>
-                <h3 class="mt-3 font-heading font-bold text-white text-base leading-tight">Dairy & Eggs</h3>
-                <p class="text-sky-200/80 text-xs mt-1">Farm fresh daily</p>
-              </div>
-            </Link>
+                <!-- Product image -->
+                <div class="relative overflow-hidden bg-mint/30" style="aspect-ratio: 4/3">
+                  <img
+                    :src="product.featured_image_url || '/images/placeholder.jpg'"
+                    :alt="product.name"
+                    class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
+                  />
+                  <!-- Gradient overlay for depth -->
+                  <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/15 to-transparent pointer-events-none"></div>
+                  <!-- Badges -->
+                  <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
+                    <span v-if="product.discount_percent > 0"
+                      class="text-[10px] font-bold bg-orange text-white px-2 py-0.5 rounded-full leading-none">
+                      -{{ product.discount_percent }}%
+                    </span>
+                    <span v-if="product.is_new"
+                      class="text-[10px] font-bold bg-primary text-white px-2 py-0.5 rounded-full leading-none">
+                      NEW
+                    </span>
+                  </div>
+                </div>
 
-            <!-- Card 4: Shop All CTA -->
-            <Link href="/shop"
-              class="relative overflow-hidden rounded-3xl p-6 cursor-pointer group hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl mt-5"
-              style="background: linear-gradient(145deg, #1F1B24 0%, #2d2638 60%, #3b3052 100%)">
-              <span class="absolute -bottom-6 -right-4 text-[8rem] opacity-10 group-hover:opacity-20 transition-all duration-500 select-none leading-none">🛒</span>
-              <div class="relative">
-                <div class="w-12 h-12 rounded-2xl bg-primary/25 flex items-center justify-center mb-3">
-                  <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-                  </svg>
-                </div>
-                <h3 class="font-heading font-bold text-white text-base leading-tight">Shop All Products</h3>
-                <p class="text-gray-400 text-xs mt-1">500+ products in store</p>
-                <div class="mt-4 flex items-center gap-2 font-semibold text-sm group-hover:gap-3 transition-all duration-200"
-                  style="color: var(--color-primary)">
-                  Browse All
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                  </svg>
+                <!-- Card content -->
+                <div class="p-3.5">
+                  <p class="text-[9px] font-bold uppercase tracking-widest text-primary truncate">
+                    {{ product.category?.name }}
+                  </p>
+                  <h4 class="font-heading font-bold text-charcoal text-sm leading-snug mt-1 line-clamp-1">
+                    {{ product.name }}
+                  </h4>
+                  <div class="flex items-center justify-between mt-2.5 gap-2">
+                    <div class="min-w-0">
+                      <span class="text-sm font-bold text-charcoal">৳{{ product.sale_price || product.price }}</span>
+                      <span v-if="product.sale_price" class="text-xs text-muted line-through ml-1.5">৳{{ product.price }}</span>
+                    </div>
+                    <button
+                      @click.stop.prevent="addToCart(product)"
+                      :disabled="adding === product.id"
+                      class="w-8 h-8 rounded-full bg-primary hover:bg-primary-dark text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg hover:scale-110 shrink-0 disabled:opacity-50">
+                      <svg v-if="adding !== product.id" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                      </svg>
+                      <svg v-else class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -516,7 +522,7 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-        APP DOWNLOAD SECTION (NEW)
+        APP DOWNLOAD SECTION
     ═══════════════════════════════════════════════ -->
     <section class="py-20 relative overflow-hidden"
       style="background: linear-gradient(145deg, #0d1f14 0%, #1F1B24 50%, #0d1f14 100%)">
@@ -663,10 +669,21 @@
 </template>
 
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import { Head, Link, router } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import ProductCard from '@/Components/ProductCard.vue';
 import CategoryCard from '@/Components/CategoryCard.vue';
+
+const adding = ref(null);
+
+function addToCart(product) {
+  adding.value = product.id;
+  router.post('/cart/add', { product_id: product.id, quantity: 1 }, {
+    preserveScroll: true,
+    onFinish: () => { adding.value = null; },
+  });
+}
 import TestimonialCard from '@/Components/TestimonialCard.vue';
 import SectionHeader from '@/Components/SectionHeader.vue';
 
