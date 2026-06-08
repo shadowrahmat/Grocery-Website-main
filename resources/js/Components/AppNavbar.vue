@@ -1,5 +1,5 @@
 <template>
-  <!-- Fixed header wrapper (announcement + nav) -->
+  <!-- Fixed header wrapper -->
   <div class="fixed top-0 left-0 right-0 z-50">
 
     <!-- Announcement Bar -->
@@ -30,50 +30,65 @@
       </button>
     </div>
 
-    <!-- Main Navbar -->
-    <nav class="transition-all duration-300"
-      :class="scrolled
-        ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-border'
-        : 'bg-white/90 backdrop-blur-sm border-b border-transparent'">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16 lg:h-20">
+    <!-- Floating Nav Card -->
+    <div class="px-4 sm:px-6 lg:px-8 pt-3 pb-2">
+      <nav class="max-w-7xl mx-auto bg-white rounded-2xl transition-all duration-300"
+        :class="scrolled
+          ? 'shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-gray-100'
+          : 'shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100/80'">
+
+        <div class="flex items-center gap-3 px-4 lg:px-5 h-16">
 
           <!-- Logo -->
           <Link href="/" class="flex items-center shrink-0">
-            <img src="/logo/logo.svg" alt="GroceryStore" class="h-9 w-auto" />
+            <img src="/logo/logo.svg" alt="GroceryStore" class="h-9 w-auto"/>
           </Link>
 
-          <!-- Desktop Nav Links -->
-          <div class="hidden lg:flex items-center gap-0.5">
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/shop">Shop</NavLink>
-            <NavLink href="/about">About</NavLink>
-            <NavLink href="/bulk-order">Bulk Order</NavLink>
-            <NavLink href="/contact">Contact</NavLink>
-          </div>
-
-          <!-- Search Bar (Desktop) -->
-          <div class="hidden md:flex items-center relative group">
-            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none transition-colors group-focus-within:text-primary"
-              fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <!-- Location selector (lg+) -->
+          <button class="hidden lg:flex items-center gap-1.5 text-sm text-muted hover:text-charcoal transition-colors border-r border-border pr-4 shrink-0">
+            <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
+            <span class="font-medium text-charcoal text-sm whitespace-nowrap">Dhaka, Bangladesh</span>
+            <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <!-- Search bar -->
+          <div class="flex-1 relative hidden md:block max-w-xs lg:max-w-sm xl:max-w-md">
             <input
               v-model="searchQuery"
               @keyup.enter="doSearch"
               type="text"
-              placeholder="Search groceries..."
-              class="w-56 xl:w-64 pl-10 pr-4 py-2.5 rounded-2xl border border-border bg-light-bg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:w-72 xl:focus:w-80 transition-all duration-300"
+              placeholder="Search for products..."
+              class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-border bg-light-bg text-sm placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
             />
+            <button @click="doSearch"
+              class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 bg-primary rounded-lg flex items-center justify-center hover:bg-primary-dark transition-colors shrink-0">
+              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </button>
           </div>
 
-          <!-- Actions -->
-          <div class="flex items-center gap-1 lg:gap-1.5">
+          <!-- Nav links (xl+) -->
+          <div class="hidden xl:flex items-center gap-0 mx-auto">
+            <NavLink href="/">Home</NavLink>
+            <NavLink href="/shop">Categories</NavLink>
+            <NavLink href="/shop?filter=deals">Deals</NavLink>
+            <NavLink href="/about">About Us</NavLink>
+            <NavLink href="/contact">Contact</NavLink>
+          </div>
 
-            <!-- Mobile Search Toggle -->
+          <!-- Right actions -->
+          <div class="flex items-center gap-1 ml-auto xl:ml-0">
+
+            <!-- Mobile search toggle -->
             <button @click="searchOpen = !searchOpen"
-              class="md:hidden p-2.5 rounded-xl hover:bg-mint transition-colors text-charcoal"
+              class="md:hidden p-2 rounded-xl hover:bg-mint transition-colors text-charcoal"
               :class="searchOpen ? 'bg-mint text-primary' : ''">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -81,9 +96,9 @@
               </svg>
             </button>
 
-            <!-- Wishlist (logged in only) -->
+            <!-- Wishlist (logged in) -->
             <Link v-if="$page.props.auth.user" href="/wishlist"
-              class="relative p-2.5 rounded-xl hover:bg-mint transition-colors text-charcoal group hidden sm:flex">
+              class="relative p-2 rounded-xl hover:bg-mint transition-colors text-charcoal group hidden sm:flex">
               <svg class="w-5 h-5 group-hover:text-primary transition-colors"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -95,9 +110,19 @@
               </span>
             </Link>
 
+            <!-- Wishlist for guests (decorative) -->
+            <Link v-else href="/login"
+              class="relative p-2 rounded-xl hover:bg-mint transition-colors text-charcoal group hidden sm:flex">
+              <svg class="w-5 h-5 group-hover:text-primary transition-colors"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </Link>
+
             <!-- Cart -->
             <button @click="cartStore.toggleDrawer()"
-              class="relative p-2.5 rounded-xl hover:bg-mint transition-colors text-charcoal group">
+              class="relative p-2 rounded-xl hover:bg-mint transition-colors text-charcoal group">
               <svg class="w-5 h-5 group-hover:text-primary transition-colors"
                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -109,13 +134,13 @@
               </span>
             </button>
 
-            <!-- User Menu (logged in) -->
+            <!-- Logged-in user menu -->
             <div class="relative" v-if="$page.props.auth.user">
               <button @click="userMenuOpen = !userMenuOpen"
                 class="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-mint transition-colors">
                 <img :src="$page.props.auth.user.avatar_url"
-                  class="w-7 h-7 lg:w-8 lg:h-8 rounded-full border-2 border-mint object-cover"
-                  :alt="$page.props.auth.user.name" />
+                  class="w-7 h-7 rounded-full border-2 border-mint object-cover"
+                  :alt="$page.props.auth.user.name"/>
                 <span class="hidden lg:block text-sm font-semibold text-charcoal">
                   {{ $page.props.auth.user.name.split(' ')[0] }}
                 </span>
@@ -154,8 +179,7 @@
                     </svg>
                     Wishlist
                   </Link>
-                  <div v-if="$page.props.auth.user?.role === 'admin'"
-                    class="border-t border-border mt-1 pt-1">
+                  <div v-if="$page.props.auth.user?.role === 'admin'" class="border-t border-border mt-1 pt-1">
                     <Link href="/admin" class="flex items-center gap-3 px-4 py-2.5 text-sm text-primary font-medium hover:bg-mint transition-colors">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -179,46 +203,41 @@
               </Transition>
             </div>
 
-            <!-- Guest: Login / Sign Up -->
-            <div v-else class="flex items-center gap-1.5 lg:gap-2 ml-1">
-              <Link href="/login" class="hidden sm:inline-flex btn-outline text-sm py-2 px-4">Login</Link>
-              <Link href="/register" class="btn-primary text-sm py-2 px-4">Sign Up</Link>
+            <!-- Guest: Login button -->
+            <div v-else class="flex items-center gap-1.5 ml-1">
+              <Link href="/login" class="btn-primary text-sm py-2 px-5 rounded-xl whitespace-nowrap">Login</Link>
             </div>
 
           </div>
         </div>
-      </div>
 
-      <!-- Mobile Search Panel (slides down inside nav) -->
-      <Transition name="search-drop">
-        <div v-if="searchOpen"
-          class="md:hidden border-t border-border py-3 px-4 bg-white/95 backdrop-blur-sm">
-          <div class="relative max-w-lg mx-auto">
-            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none"
-              fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input v-model="searchQuery"
-              @keyup.enter="doSearch"
-              type="text"
-              placeholder="Search groceries, fruits, vegetables..."
-              class="w-full pl-10 pr-10 py-3 rounded-2xl border border-border bg-light-bg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-            />
-            <button v-if="searchQuery" @click="searchQuery = ''"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-charcoal transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-              </svg>
-            </button>
+        <!-- Mobile Search Panel -->
+        <Transition name="search-drop">
+          <div v-if="searchOpen"
+            class="md:hidden border-t border-border py-3 px-4">
+            <div class="relative">
+              <input v-model="searchQuery"
+                @keyup.enter="doSearch"
+                type="text"
+                placeholder="Search groceries, fruits, vegetables..."
+                class="w-full pl-4 pr-11 py-3 rounded-xl border border-border bg-light-bg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+              />
+              <button @click="doSearch"
+                class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 bg-primary rounded-lg flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </button>
+            </div>
           </div>
-        </div>
-      </Transition>
-    </nav>
+        </Transition>
+      </nav>
+    </div>
   </div>
 
-  <!-- Spacer: accounts for fixed header height (announcement + nav) -->
-  <div :class="showAnnouncement ? 'h-[104px] lg:h-[120px]' : 'h-16 lg:h-20'"></div>
+  <!-- Spacer -->
+  <div :class="showAnnouncement ? 'h-[134px]' : 'h-[90px]'"></div>
 </template>
 
 <script setup>

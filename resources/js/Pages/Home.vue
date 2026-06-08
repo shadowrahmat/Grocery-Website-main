@@ -3,213 +3,249 @@
     <Head title="Fresh Groceries Delivered to Your Doorstep" />
 
     <!-- ═══════════════════════════════════════════════
-        HERO SECTION — Premium full-viewport
+        HERO — Soft gradient, light & fresh
     ═══════════════════════════════════════════════ -->
-    <section class="relative min-h-[92vh] flex items-center overflow-hidden"
-      style="background: linear-gradient(145deg, #071a0e 0%, #0e2d1a 25%, #1B5E3B 60%, #237a4a 85%, #2E9D63 100%)">
+    <section class="relative overflow-hidden" style="min-height: 82vh; display: flex; align-items: center; background: radial-gradient(ellipse at 5% 95%, rgba(134,239,172,0.45) 0%, transparent 48%), radial-gradient(ellipse at 95% 5%, rgba(253,224,71,0.28) 0%, transparent 48%), radial-gradient(ellipse at 80% 85%, rgba(252,211,77,0.18) 0%, transparent 42%), #f8fff9">
 
-      <!-- Decorative background elements -->
-      <div class="absolute -top-40 -right-40 w-[700px] h-[700px] rounded-full opacity-[0.15] blur-3xl pointer-events-none"
-        style="background: radial-gradient(circle, #4ade80 0%, transparent 65%)"></div>
-      <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full opacity-[0.12] blur-3xl pointer-events-none"
-        style="background: radial-gradient(circle, #86efac 0%, transparent 65%)"></div>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-[0.04] blur-3xl pointer-events-none"
-        style="background: radial-gradient(circle, #ffffff 0%, transparent 60%)"></div>
+      <!-- Subtle dot grid -->
+      <div class="absolute inset-0 opacity-[0.018] pointer-events-none"
+        style="background-image: radial-gradient(circle, #2E9D63 1.5px, transparent 1.5px); background-size: 36px 36px"></div>
 
-      <!-- Dot pattern overlay -->
-      <div class="absolute inset-0 opacity-[0.04] pointer-events-none"
-        style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 28px 28px">
-      </div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full">
+        <div class="grid lg:grid-cols-2 gap-10 xl:gap-16 items-center">
 
-      <!-- Hero content -->
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <div class="grid lg:grid-cols-2 gap-12 xl:gap-16 items-center">
-
-          <!-- LEFT: Content -->
-          <div class="text-white">
-            <!-- Badge -->
-            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full text-sm font-medium mb-8">
-              <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              Now delivering across Dhaka
+          <!-- LEFT -->
+          <div class="relative z-10">
+            <!-- Fresh badge -->
+            <div class="inline-flex items-center gap-2 bg-white border border-emerald-200 text-emerald-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-7 shadow-sm">
+              <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2s4-3 8-4c0 0-4 0-6 2a4.5 4.5 0 010 4s2-3 5-3c0 0-4.5 3-6.5 7.5S9 20 9 20 12 11 17 8z"/>
+              </svg>
+              Fresh &amp; Healthy
             </div>
 
             <!-- Headline -->
-            <h1 class="font-display font-bold leading-[1.05] mb-6"
-              style="font-size: clamp(2.5rem, 5vw, 4.25rem)">
-              Farm Fresh<br>
-              <span class="hero-gradient-text">Groceries</span><br>
-              Delivered Daily
+            <h1 class="font-heading font-extrabold text-charcoal leading-[1.07] mb-5"
+              style="font-size: clamp(2.5rem, 5.5vw, 4.25rem)">
+              Fresh Groceries,<br>
+              <span class="hero-gradient-text">Delivered Daily</span>
             </h1>
 
-            <!-- Sub description -->
-            <p class="text-white/75 text-lg leading-relaxed mb-8 max-w-xl">
-              Shop fresh fruits, vegetables, dairy, and daily essentials.
-              We source directly from local farms and deliver right to your doorstep — fast and fresh.
+            <!-- Subtitle -->
+            <p class="text-muted text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
+              Get the freshest fruits, vegetables, and daily essentials delivered to your doorstep with love and care.
             </p>
-
-            <!-- Trust pills -->
-            <div class="flex flex-wrap gap-2.5 mb-9">
-              <span v-for="badge in trustBadges" :key="badge"
-                class="flex items-center gap-1.5 text-white/80 text-sm bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full backdrop-blur-sm">
-                <svg class="w-3.5 h-3.5 text-green-300 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                {{ badge }}
-              </span>
-            </div>
 
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row gap-3.5 mb-10">
               <Link href="/shop"
-                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white font-bold rounded-2xl transition-all duration-200 text-base shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 hover:bg-green-50"
-                style="color: var(--color-primary)">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                </svg>
+                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-white font-bold rounded-2xl text-base transition-all duration-200 hover:-translate-y-0.5"
+                style="background: linear-gradient(135deg, #2E9D63 0%, #1B5E3B 100%); box-shadow: 0 10px 30px rgba(46,157,99,0.28)">
                 Shop Now
-              </Link>
-              <Link href="/shop?category=fresh-vegetables"
-                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 border-2 border-white/50 text-white font-bold rounded-2xl hover:bg-white/10 transition-all duration-200 text-base backdrop-blur-sm">
-                Browse Categories
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>
               </Link>
+              <Link href="/shop"
+                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 border-2 font-bold rounded-2xl text-base transition-all duration-200 hover:bg-white bg-white/60"
+                style="border-color: rgba(46,157,99,0.35); color: var(--color-primary)">
+                Explore Categories
+              </Link>
             </div>
 
-            <!-- Social proof -->
-            <div class="flex flex-wrap items-center gap-5 pt-8 border-t border-white/10">
-              <div class="flex items-center gap-3">
-                <div class="flex -space-x-2.5">
-                  <div class="w-9 h-9 rounded-full border-2 border-white/60 flex items-center justify-center text-sm font-bold"
-                    style="background: linear-gradient(135deg, #34d399, #059669)">R</div>
-                  <div class="w-9 h-9 rounded-full border-2 border-white/60 flex items-center justify-center text-sm font-bold"
-                    style="background: linear-gradient(135deg, #fb923c, #dc2626)">K</div>
-                  <div class="w-9 h-9 rounded-full border-2 border-white/60 flex items-center justify-center text-sm font-bold"
-                    style="background: linear-gradient(135deg, #60a5fa, #7c3aed)">N</div>
-                  <div class="w-9 h-9 rounded-full border-2 border-white/60 bg-white/20 flex items-center justify-center text-xs font-bold text-white">+</div>
+            <!-- 4 Trust badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div v-for="t in heroTrust" :key="t.title" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" :class="t.bg">
+                  <svg class="w-4 h-4" :class="t.color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" :d="t.icon"/>
+                  </svg>
                 </div>
                 <div>
-                  <div class="flex text-yellow-300 mb-0.5">
-                    <svg v-for="i in 5" :key="i" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                  </div>
-                  <p class="text-white/65 text-xs">Trusted by <strong class="text-white">5,000+</strong> happy customers</p>
+                  <p class="text-xs font-bold text-charcoal leading-tight">{{ t.title }}</p>
+                  <p class="text-[10px] text-muted leading-tight">{{ t.sub }}</p>
                 </div>
-              </div>
-              <div class="hidden md:flex items-center gap-5 text-white/55 text-xs font-medium">
-                <span class="flex items-center gap-1.5 text-white/75">
-                  <span class="text-green-400 text-base">✓</span> 500+ Products
-                </span>
-                <span class="w-px h-4 bg-white/20"></span>
-                <span class="flex items-center gap-1.5 text-white/75">
-                  <span class="text-green-400 text-base">✓</span> Same Day Delivery
-                </span>
-                <span class="w-px h-4 bg-white/20"></span>
-                <span class="flex items-center gap-1.5 text-white/75">
-                  <span class="text-green-400 text-base">✓</span> Quality Guaranteed
-                </span>
               </div>
             </div>
           </div>
 
-          <!-- RIGHT: Live popular product showcase -->
-          <div v-if="popularProducts?.length" class="hidden lg:flex flex-col gap-3">
-            <!-- Section label -->
-            <div class="flex items-center justify-between mb-1">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                <span class="text-white/65 text-xs font-bold uppercase tracking-widest">Popular Right Now</span>
+          <!-- RIGHT: Floating product showcase -->
+          <div v-if="popularProducts?.length" class="relative hidden lg:block" style="height: 500px">
+            <!-- Large soft oval backdrop -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+              style="width: 420px; height: 380px; background: radial-gradient(ellipse, rgba(255,255,255,0.85) 0%, rgba(220,252,231,0.4) 60%, transparent 80%)"></div>
+
+            <!-- Sparkle decorations -->
+            <svg class="absolute top-16 left-1/2 -translate-x-8 w-6 h-6 text-yellow-400 sparkle-1" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/>
+            </svg>
+            <svg class="absolute top-28 right-12 w-4 h-4 text-yellow-300 sparkle-2" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/>
+            </svg>
+            <svg class="absolute bottom-28 left-16 w-5 h-5 text-emerald-400 sparkle-3" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/>
+            </svg>
+
+            <!-- Floating product images -->
+            <div v-for="(product, i) in popularProducts.slice(0, 5)" :key="product.id"
+              class="absolute cursor-pointer group"
+              :class="heroImgPositions[i]"
+              @click="router.get(`/shop/${product.slug}`)">
+              <div :class="`float-${i + 1}`">
+                <img
+                  :src="product.featured_image_url || '/images/placeholder.jpg'"
+                  :alt="product.name"
+                  class="object-contain group-hover:scale-110 transition-transform duration-300"
+                  :class="heroImgSizes[i]"
+                  style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.15))"
+                />
               </div>
-              <Link href="/shop"
-                class="flex items-center gap-1 text-white/50 hover:text-white text-xs font-semibold transition-colors">
-                View All
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-              </Link>
             </div>
 
-            <!-- 2×2 staggered product card grid -->
-            <div class="grid grid-cols-2 gap-4">
-              <div v-for="(product, i) in popularProducts.slice(0, 4)" :key="product.id"
-                class="bg-white rounded-3xl overflow-hidden shadow-2xl group cursor-pointer hover:-translate-y-2 transition-all duration-300"
-                :class="{ 'mt-10': i === 1, 'mt-5': i === 3 }"
-                @click="router.get(`/shop/${product.slug}`)">
-
-                <!-- Product image -->
-                <div class="relative overflow-hidden bg-mint/30" style="aspect-ratio: 4/3">
-                  <img
-                    :src="product.featured_image_url || '/images/placeholder.jpg'"
-                    :alt="product.name"
-                    class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
-                  />
-                  <!-- Gradient overlay for depth -->
-                  <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/15 to-transparent pointer-events-none"></div>
-                  <!-- Badges -->
-                  <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                    <span v-if="product.discount_percent > 0"
-                      class="text-[10px] font-bold bg-orange text-white px-2 py-0.5 rounded-full leading-none">
-                      -{{ product.discount_percent }}%
-                    </span>
-                    <span v-if="product.is_new"
-                      class="text-[10px] font-bold bg-primary text-white px-2 py-0.5 rounded-full leading-none">
-                      NEW
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Card content -->
-                <div class="p-3.5">
-                  <p class="text-[9px] font-bold uppercase tracking-widest text-primary truncate">
-                    {{ product.category?.name }}
-                  </p>
-                  <h4 class="font-heading font-bold text-charcoal text-sm leading-snug mt-1 line-clamp-1">
-                    {{ product.name }}
-                  </h4>
-                  <div class="flex items-center justify-between mt-2.5 gap-2">
-                    <div class="min-w-0">
-                      <span class="text-sm font-bold text-charcoal">৳{{ product.sale_price || product.price }}</span>
-                      <span v-if="product.sale_price" class="text-xs text-muted line-through ml-1.5">৳{{ product.price }}</span>
-                    </div>
-                    <button
-                      @click.stop.prevent="addToCart(product)"
-                      :disabled="adding === product.id"
-                      class="w-8 h-8 rounded-full bg-primary hover:bg-primary-dark text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-lg hover:scale-110 shrink-0 disabled:opacity-50">
-                      <svg v-if="adding !== product.id" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-                      </svg>
-                      <svg v-else class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
+            <!-- 30 MIN Delivery badge -->
+            <div class="absolute bottom-14 right-8 bg-white rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3">
+              <div class="w-9 h-9 bg-amber-400 rounded-xl flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5v-5l-2.28 2.28C7.81 18 6 15.21 6 12c0-4.08 3.05-7.44 7-7.93V2.05z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-extrabold text-charcoal leading-tight">30 MIN</p>
+                <p class="text-xs text-muted font-medium">Delivery</p>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Bottom wave -->
-      <div class="absolute bottom-0 left-0 right-0 pointer-events-none">
-        <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full">
-          <path d="M0 72L60 60C120 48 240 24 360 18C480 12 600 24 720 30C840 36 960 36 1080 30C1200 24 1320 12 1380 6L1440 0V72H0Z" fill="#F7FBF8"/>
-        </svg>
+    <!-- ═══════════════════════════════════════════════
+        POPULAR PRODUCTS — Image carousel
+    ═══════════════════════════════════════════════ -->
+    <section class="py-14 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section header -->
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary mb-3">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2s4-3 8-4c0 0-4 0-6 2a4.5 4.5 0 010 4s2-3 5-3c0 0-4.5 3-6.5 7.5S9 20 9 20 12 11 17 8z"/>
+            </svg>
+            Popular Right Now
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2s4-3 8-4c0 0-4 0-6 2a4.5 4.5 0 010 4s2-3 5-3c0 0-4.5 3-6.5 7.5S9 20 9 20 12 11 17 8z"/>
+            </svg>
+          </div>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-charcoal">Popular Products</h2>
+        </div>
+
+        <!-- Carousel wrapper -->
+        <div class="relative">
+          <!-- Prev button -->
+          <button @click="prevSlide"
+            :disabled="currentSlide === 0"
+            class="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow-lg border border-border flex items-center justify-center transition-all hover:bg-mint hover:border-primary/20 disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+
+          <!-- Overflow container -->
+          <div class="overflow-hidden mx-2">
+            <div class="flex gap-4 transition-transform duration-400 ease-out"
+              :style="`transform: translateX(-${currentSlide * 180}px)`">
+              <div v-for="(product, i) in popularProducts" :key="product.id"
+                class="shrink-0 w-40 bg-[#f8fdf9] rounded-3xl p-4 relative group cursor-pointer hover:shadow-md hover:bg-white transition-all duration-200"
+                @click="router.get(`/shop/${product.slug}`)">
+
+                <!-- Product image -->
+                <div class="w-full h-28 flex items-center justify-center mb-3">
+                  <img :src="product.featured_image_url || '/images/placeholder.jpg'"
+                    :alt="product.name"
+                    class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
+                    style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.10))"
+                  />
+                </div>
+
+                <!-- Product name -->
+                <p class="text-xs font-semibold text-charcoal text-center line-clamp-2 leading-tight mb-1 px-1">{{ product.name }}</p>
+                <p class="text-xs text-primary font-bold text-center">৳{{ product.sale_price || product.price }}</p>
+
+                <!-- Add button -->
+                <button @click.stop="addToCart(product)" :disabled="adding === product.id"
+                  class="absolute bottom-3 right-3 w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white shadow hover:bg-primary-dark transition-colors hover:scale-110 disabled:opacity-50">
+                  <svg v-if="adding !== product.id" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                  </svg>
+                  <svg v-else class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                  </svg>
+                </button>
+
+                <!-- Discount badge -->
+                <span v-if="product.discount_percent > 0"
+                  class="absolute top-2 left-2 text-[9px] font-bold text-white px-1.5 py-0.5 rounded-full"
+                  style="background: var(--color-orange)">
+                  -{{ product.discount_percent }}%
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next button -->
+          <button @click="nextSlide"
+            :disabled="currentSlide >= maxSlide"
+            class="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white rounded-full shadow-lg border border-border flex items-center justify-center transition-all hover:bg-mint hover:border-primary/20 disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dots -->
+        <div v-if="totalDots > 1" class="flex justify-center gap-2 mt-7">
+          <button v-for="d in totalDots" :key="d"
+            @click="currentSlide = (d - 1) * dotsStep"
+            class="rounded-full transition-all duration-200"
+            :class="activeDot === d - 1
+              ? 'w-6 h-2.5 bg-primary'
+              : 'w-2.5 h-2.5 bg-border hover:bg-primary/40'">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+        BOTTOM STATS BAR
+    ═══════════════════════════════════════════════ -->
+    <section class="py-10 bg-light-bg border-y border-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div v-for="stat in bottomStats" :key="stat.title"
+            class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" :class="stat.bg">
+              <svg class="w-6 h-6" :class="stat.color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" :d="stat.icon"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-charcoal text-lg leading-tight">{{ stat.value }}</p>
+              <p class="text-xs text-muted font-medium">{{ stat.title }}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════
         TRUST FEATURES STRIP
     ═══════════════════════════════════════════════ -->
-    <section class="bg-light-bg border-b border-border py-0">
+    <section class="bg-white border-b border-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-border">
           <div v-for="feat in trustFeatures" :key="feat.title"
-            class="flex items-center gap-3.5 py-5 px-5 xl:px-8 hover:bg-mint/30 transition-colors group">
+            class="flex items-center gap-3.5 py-5 px-5 xl:px-8 hover:bg-light-bg transition-colors group">
             <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
               :class="feat.bg">
               <svg class="w-5 h-5" :class="feat.color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -251,62 +287,32 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-        POPULAR PRODUCTS
-    ═══════════════════════════════════════════════ -->
-    <section class="py-20 bg-cream">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-end justify-between mb-12">
-          <SectionHeader
-            label="Best Sellers"
-            title="Popular Grocery Picks"
-            description="Customer favorites — handpicked fresh products for everyday shopping."
-            class="mb-0 text-left"
-          />
-          <Link href="/shop" class="hidden sm:flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark transition-colors shrink-0">
-            View All
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
-          </Link>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-          <ProductCard v-for="product in popularProducts" :key="product.id" :product="product" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════
-        PROMO BANNER — Flash Deals
+        PROMO BANNER
     ═══════════════════════════════════════════════ -->
     <section class="relative overflow-hidden py-16"
       style="background: linear-gradient(135deg, #1F1B24 0%, #0e2d1a 40%, #1B5E3B 100%)">
-      <!-- Decorative blobs -->
       <div class="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl opacity-20"
         style="background: radial-gradient(circle, #4ade80, transparent)"></div>
       <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full blur-3xl opacity-10"
         style="background: radial-gradient(circle, #86efac, transparent)"></div>
-
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
-          <!-- Content -->
           <div class="text-center lg:text-left">
             <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-green-300 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5">
               <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
               Limited Time Deals
             </div>
             <h2 class="text-3xl lg:text-4xl font-display font-bold text-white mb-3 leading-tight">
-              This Week's<br class="hidden lg:block"> <span class="hero-gradient-text">Special Offers</span>
+              This Week's Special<br class="hidden lg:block"> <span class="hero-gradient-text">Offers</span>
             </h2>
             <p class="text-white/65 text-base max-w-md">
               Handpicked deals on the freshest produce. Limited quantities — shop before they're gone!
             </p>
           </div>
-
-          <!-- Discount badges + CTA -->
           <div class="flex items-center gap-5">
             <div class="flex gap-4">
               <div v-for="deal in weeklyDeals" :key="deal.label"
-                class="flex flex-col items-center justify-center rounded-3xl border border-white/20 backdrop-blur-sm hover:-translate-y-1 transition-transform duration-200 cursor-pointer"
+                class="flex flex-col items-center justify-center rounded-3xl border border-white/20 backdrop-blur-sm hover:-translate-y-1 transition-transform cursor-pointer"
                 :style="`background: ${deal.bg}; width: 90px; height: 90px`">
                 <span class="text-2xl font-display font-bold text-white leading-none">{{ deal.pct }}</span>
                 <span class="text-white/70 text-xs font-medium mt-0.5">OFF</span>
@@ -314,7 +320,7 @@
               </div>
             </div>
             <Link href="/shop"
-              class="inline-flex items-center gap-2 px-7 py-4 bg-white font-bold rounded-2xl transition-all duration-200 shadow-xl hover:shadow-2xl hover:-translate-y-0.5 text-base whitespace-nowrap"
+              class="inline-flex items-center gap-2 px-7 py-4 bg-white font-bold rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 text-base whitespace-nowrap"
               style="color: var(--color-primary)">
               Shop Deals
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -334,12 +340,11 @@
         <SectionHeader
           label="Our Promise"
           title="Freshness You Can Always Trust"
-          description="Every item is carefully selected, quality-checked, hygienically packed, and delivered fresh — because your family deserves the best."
+          description="Every item is carefully selected, quality-checked, hygienically packed, and delivered fresh."
         />
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
           <div v-for="promise in qualityPromises" :key="promise.title"
             class="group text-center p-8 rounded-3xl bg-white border border-border hover:border-primary/20 transition-all duration-300 hover:-translate-y-2 shadow-card hover:shadow-card-hover relative overflow-hidden">
-            <!-- Subtle bg gradient on hover -->
             <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl"
               :style="`background: linear-gradient(180deg, ${promise.hoverBg} 0%, transparent 100%)`"></div>
             <div class="relative">
@@ -358,7 +363,7 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-        NEW ARRIVALS (conditional)
+        NEW ARRIVALS
     ═══════════════════════════════════════════════ -->
     <section v-if="newProducts?.length" class="py-20 bg-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -383,7 +388,7 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-        DELIVERY CTA SECTION
+        DELIVERY CTA
     ═══════════════════════════════════════════════ -->
     <section class="py-20 relative overflow-hidden"
       style="background: linear-gradient(135deg, #0e1f14 0%, #1F1B24 50%, #1a2d1e 100%)">
@@ -391,10 +396,8 @@
         style="background: radial-gradient(circle, #4ade80, transparent)"></div>
       <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full blur-3xl opacity-[0.08]"
         style="background: radial-gradient(circle, #2E9D63, transparent)"></div>
-
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-14 items-center">
-          <!-- Content -->
           <div>
             <span class="inline-flex items-center gap-2 text-sm font-semibold text-green-400 bg-green-400/10 border border-green-400/20 px-4 py-1.5 rounded-full mb-6">
               <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
@@ -407,11 +410,10 @@
               </span>
             </h2>
             <p class="text-gray-400 text-lg leading-relaxed mb-8">
-              Order before noon, receive by evening. Our trained delivery team ensures your groceries arrive fresh, intact, and on time — every single order.
+              Order before noon, receive by evening. Fresh, intact, and on time — every single order.
             </p>
             <div class="grid grid-cols-2 gap-3.5 mb-10">
-              <div v-for="feat in deliveryFeatures" :key="feat"
-                class="flex items-center gap-3 text-gray-300 text-sm">
+              <div v-for="feat in deliveryFeatures" :key="feat" class="flex items-center gap-3 text-gray-300 text-sm">
                 <div class="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                   <svg class="w-3 h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -420,7 +422,7 @@
                 {{ feat }}
               </div>
             </div>
-            <Link href="/shop" class="inline-flex items-center gap-2.5 px-8 py-4 font-bold rounded-2xl transition-all duration-200 text-base shadow-xl hover:shadow-2xl hover:-translate-y-0.5 text-white"
+            <Link href="/shop" class="inline-flex items-center gap-2.5 px-8 py-4 font-bold rounded-2xl text-white transition-all text-base shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
               style="background: linear-gradient(135deg, #2E9D63, #1B5E3B)">
               Start Shopping
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -428,14 +430,11 @@
               </svg>
             </Link>
           </div>
-
-          <!-- Delivery cards grid -->
           <div class="grid grid-cols-2 gap-4">
             <div v-for="(card, i) in deliveryCards" :key="i"
-              class="rounded-3xl p-5 border border-white/10 hover:-translate-y-1 transition-transform duration-300 backdrop-blur-sm"
+              class="rounded-3xl p-5 border border-white/10 hover:-translate-y-1 transition-transform backdrop-blur-sm"
               style="background: rgba(255,255,255,0.05)">
-              <div class="w-10 h-10 rounded-2xl flex items-center justify-center mb-4"
-                :class="card.iconBg">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center mb-4" :class="card.iconBg">
                 <svg class="w-5 h-5" :class="card.iconColor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" :d="card.iconPath"/>
                 </svg>
@@ -463,10 +462,10 @@
             Grocery Solutions for<br>Offices & Events
           </h2>
           <p class="text-muted text-lg leading-relaxed mb-9">
-            Need grocery supplies, snacks, or essentials for your office, restaurant, event, or institution? We offer reliable bulk and wholesale ordering with dedicated support.
+            Need supplies for your office, restaurant, event, or institution? We offer reliable bulk ordering with dedicated support.
           </p>
           <Link href="/bulk-order"
-            class="inline-flex items-center gap-2.5 px-8 py-4 font-bold rounded-2xl transition-all duration-200 text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-white"
+            class="inline-flex items-center gap-2.5 px-8 py-4 font-bold rounded-2xl text-white transition-all text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5"
             style="background: linear-gradient(135deg, #2E9D63, #1B5E3B)">
             Request Bulk Order
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -490,8 +489,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
           <div v-for="(reason, i) in whyUs" :key="i"
             class="flex gap-4 p-6 rounded-3xl bg-white border border-border hover:border-primary/20 transition-all duration-300 hover:-translate-y-1 shadow-card hover:shadow-card-hover group">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
-              :class="reason.iconBg">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110" :class="reason.iconBg">
               <svg class="w-5 h-5" :class="reason.iconColor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" :d="reason.iconPath"/>
               </svg>
@@ -506,7 +504,7 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-        TESTIMONIALS (conditional)
+        TESTIMONIALS
     ═══════════════════════════════════════════════ -->
     <section v-if="reviews?.length" class="py-20 bg-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -522,7 +520,7 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
-        APP DOWNLOAD SECTION
+        APP DOWNLOAD
     ═══════════════════════════════════════════════ -->
     <section class="py-20 relative overflow-hidden"
       style="background: linear-gradient(145deg, #0d1f14 0%, #1F1B24 50%, #0d1f14 100%)">
@@ -530,28 +528,21 @@
         style="background: radial-gradient(circle, #4ade80, transparent)"></div>
       <div class="absolute bottom-0 right-1/4 w-72 h-72 rounded-full blur-3xl opacity-[0.10]"
         style="background: radial-gradient(circle, #2E9D63, transparent)"></div>
-
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-14 items-center">
-          <!-- Content -->
           <div>
             <span class="inline-flex items-center gap-2 text-sm font-semibold text-green-400 bg-green-400/10 border border-green-400/20 px-4 py-1.5 rounded-full mb-6">
               📱 Mobile App
             </span>
             <h2 class="text-4xl lg:text-5xl font-display font-bold text-white leading-tight mb-5">
               Shop Smarter<br>
-              <span style="background: linear-gradient(135deg, #86efac, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                On the Go
-              </span>
+              <span style="background: linear-gradient(135deg, #86efac, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">On the Go</span>
             </h2>
             <p class="text-gray-400 text-lg leading-relaxed mb-8">
-              Get exclusive app deals, track your orders in real-time, and enjoy a seamless grocery shopping experience — right from your pocket.
+              Get exclusive app deals, track your orders in real-time, and enjoy a seamless grocery experience.
             </p>
-
-            <!-- App features -->
             <ul class="space-y-3 mb-10">
-              <li v-for="feat in appFeatures" :key="feat"
-                class="flex items-center gap-3 text-gray-300 text-sm">
+              <li v-for="feat in appFeatures" :key="feat" class="flex items-center gap-3 text-gray-300 text-sm">
                 <div class="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                   <svg class="w-3 h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -560,10 +551,8 @@
                 {{ feat }}
               </li>
             </ul>
-
-            <!-- Store badges -->
             <div class="flex flex-col sm:flex-row gap-3.5">
-              <a href="#" class="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl border border-white/20 hover:border-white/40 transition-all duration-200 hover:-translate-y-0.5 group"
+              <a href="#" class="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl border border-white/20 hover:border-white/40 transition-all hover:-translate-y-0.5"
                 style="background: rgba(255,255,255,0.07)">
                 <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
@@ -573,7 +562,7 @@
                   <p class="text-white font-bold text-sm leading-tight">App Store</p>
                 </div>
               </a>
-              <a href="#" class="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl border border-white/20 hover:border-white/40 transition-all duration-200 hover:-translate-y-0.5 group"
+              <a href="#" class="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl border border-white/20 hover:border-white/40 transition-all hover:-translate-y-0.5"
                 style="background: rgba(255,255,255,0.07)">
                 <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M3.18 23.26c.26.14.56.22.88.22.39 0 .76-.1 1.09-.29L16.4 16.6l-2.95-2.95-10.27 9.61zm-1.43-1.19c-.1-.26-.16-.54-.16-.82V2.75c0-.3.06-.58.17-.84L12.9 12 1.75 22.07zm20.02-12.03l-2.63-1.51-3.24 3.24 3.18 3.18 2.7-1.55c.77-.44 1.2-1.16 1.2-1.89 0-.72-.43-1.42-1.21-1.47zm-17.99-7.8L16.41 7.4l-2.96 2.95-10.67-6.11z"/>
@@ -585,53 +574,28 @@
               </a>
             </div>
           </div>
-
-          <!-- Phone mockup (CSS art) -->
           <div class="flex items-center justify-center">
             <div class="relative">
-              <!-- Phone frame -->
               <div class="w-56 h-[440px] rounded-[3rem] border-[5px] border-white/15 relative overflow-hidden shadow-2xl"
                 style="background: linear-gradient(180deg, #0f2318 0%, #1B5E3B 100%)">
-                <!-- Notch -->
                 <div class="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-black/50 rounded-full z-10"></div>
-                <!-- Status bar -->
-                <div class="absolute top-0 left-0 right-0 h-8 bg-black/20"></div>
-                <!-- App content sketch -->
                 <div class="absolute inset-0 pt-10 px-3 pb-14">
-                  <!-- Search bar -->
                   <div class="h-7 rounded-xl bg-white/15 mb-3 flex items-center px-2.5 gap-1.5">
                     <div class="w-2.5 h-2.5 rounded-full bg-white/30"></div>
                     <div class="h-2 w-20 rounded bg-white/20"></div>
                   </div>
-                  <!-- Category pills -->
-                  <div class="flex gap-1.5 mb-3 overflow-hidden">
+                  <div class="flex gap-1.5 mb-3">
                     <div class="h-5 w-14 rounded-full bg-primary/60"></div>
                     <div class="h-5 w-16 rounded-full bg-white/15"></div>
                     <div class="h-5 w-12 rounded-full bg-white/15"></div>
                   </div>
-                  <!-- Product grid -->
                   <div class="grid grid-cols-2 gap-2 mb-3">
-                    <div class="h-20 rounded-2xl bg-white/10 flex items-end p-2">
-                      <div class="h-2 w-12 rounded bg-white/30"></div>
-                    </div>
-                    <div class="h-20 rounded-2xl bg-orange-900/40 flex items-end p-2">
-                      <div class="h-2 w-10 rounded bg-white/30"></div>
-                    </div>
-                    <div class="h-20 rounded-2xl bg-sky-900/40 flex items-end p-2">
-                      <div class="h-2 w-14 rounded bg-white/30"></div>
-                    </div>
-                    <div class="h-20 rounded-2xl bg-violet-900/40 flex items-end p-2">
-                      <div class="h-2 w-8 rounded bg-white/30"></div>
-                    </div>
-                  </div>
-                  <!-- List items -->
-                  <div class="space-y-2">
-                    <div class="h-3 w-full rounded bg-white/10"></div>
-                    <div class="h-3 w-4/5 rounded bg-white/10"></div>
-                    <div class="h-3 w-3/5 rounded bg-white/10"></div>
+                    <div class="h-20 rounded-2xl bg-white/10 flex items-end p-2"><div class="h-2 w-12 rounded bg-white/30"></div></div>
+                    <div class="h-20 rounded-2xl bg-orange-900/40 flex items-end p-2"><div class="h-2 w-10 rounded bg-white/30"></div></div>
+                    <div class="h-20 rounded-2xl bg-sky-900/40 flex items-end p-2"><div class="h-2 w-14 rounded bg-white/30"></div></div>
+                    <div class="h-20 rounded-2xl bg-violet-900/40 flex items-end p-2"><div class="h-2 w-8 rounded bg-white/30"></div></div>
                   </div>
                 </div>
-                <!-- Bottom nav bar -->
                 <div class="absolute bottom-0 left-0 right-0 h-12 flex items-center justify-around px-5"
                   style="background: rgba(0,0,0,0.4); backdrop-filter: blur(8px)">
                   <div class="w-4 h-4 rounded bg-white/20"></div>
@@ -640,8 +604,6 @@
                   <div class="w-4 h-4 rounded bg-white/20"></div>
                 </div>
               </div>
-
-              <!-- Floating notification badge -->
               <div class="absolute -right-5 top-20 bg-white rounded-2xl shadow-2xl px-3 py-2.5 flex items-center gap-2.5 w-44">
                 <div class="w-7 h-7 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
                   <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -653,8 +615,6 @@
                   <p class="text-[9px] text-muted">Delivery in 45 min</p>
                 </div>
               </div>
-
-              <!-- Floating rating badge -->
               <div class="absolute -left-6 bottom-24 bg-white rounded-2xl shadow-2xl px-3 py-2.5">
                 <p class="text-xs font-bold text-charcoal">4.9 ⭐</p>
                 <p class="text-[9px] text-muted">App Rating</p>
@@ -669,25 +629,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import ProductCard from '@/Components/ProductCard.vue';
 import CategoryCard from '@/Components/CategoryCard.vue';
-
-const adding = ref(null);
-
-function addToCart(product) {
-  adding.value = product.id;
-  router.post('/cart/add', { product_id: product.id, quantity: 1 }, {
-    preserveScroll: true,
-    onFinish: () => { adding.value = null; },
-  });
-}
 import TestimonialCard from '@/Components/TestimonialCard.vue';
 import SectionHeader from '@/Components/SectionHeader.vue';
 
-defineProps({
+const props = defineProps({
   categories: Array,
   popularProducts: Array,
   featuredProducts: Array,
@@ -696,42 +646,59 @@ defineProps({
   banners: Array,
 });
 
-const trustBadges = [
-  'Fresh products',
-  'Same-day delivery',
-  'Quality guaranteed',
-  'Trusted by 5000+',
+const adding = ref(null);
+const currentSlide = ref(0);
+
+const dotsStep = 3;
+const totalDots = computed(() => Math.ceil((props.popularProducts?.length || 0) / dotsStep));
+const maxSlide = computed(() => Math.max(0, (props.popularProducts?.length || 0) - 6));
+const activeDot = computed(() => Math.floor(currentSlide.value / dotsStep));
+
+function nextSlide() { if (currentSlide.value < maxSlide.value) currentSlide.value++; }
+function prevSlide() { if (currentSlide.value > 0) currentSlide.value--; }
+
+function addToCart(product) {
+  adding.value = product.id;
+  router.post('/cart/add', { product_id: product.id, quantity: 1 }, {
+    preserveScroll: true,
+    onFinish: () => { adding.value = null; },
+  });
+}
+
+const heroImgPositions = [
+  'top-6 left-4',
+  'top-2 right-10',
+  'top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2',
+  'bottom-14 left-8',
+  'bottom-6 right-6',
+];
+const heroImgSizes = [
+  'w-28 h-28',
+  'w-32 h-32',
+  'w-40 h-40',
+  'w-24 h-24',
+  'w-28 h-28',
+];
+
+const heroTrust = [
+  { title: 'Fast Delivery', sub: '30 min delivery', icon: 'M13 10V3L4 14h7v7l9-11h-7z', bg: 'bg-blue-50', color: 'text-blue-600' },
+  { title: '100% Fresh', sub: 'Quality assured', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', bg: 'bg-emerald-50', color: 'text-emerald-600' },
+  { title: 'Best Prices', sub: 'Save more daily', icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', bg: 'bg-amber-50', color: 'text-amber-600' },
+  { title: 'Trusted Store', sub: '5000+ customers', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z', bg: 'bg-violet-50', color: 'text-violet-600' },
+];
+
+const bottomStats = [
+  { value: '10,000+', title: 'Happy Customers', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z', bg: 'bg-blue-100', color: 'text-blue-600' },
+  { value: '4.8/5', title: 'Customer Rating', icon: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z', bg: 'bg-emerald-100', color: 'text-emerald-600' },
+  { value: '100% Safe', title: 'Secure Payment', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', bg: 'bg-teal-100', color: 'text-teal-600' },
+  { value: '24/7', title: 'Support Always Here', icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z', bg: 'bg-green-100', color: 'text-green-600' },
 ];
 
 const trustFeatures = [
-  {
-    title: 'Express Delivery',
-    desc: 'Same-day delivery available',
-    iconPath: 'M13 10V3L4 14h7v7l9-11h-7z',
-    iconColor: 'text-blue-600',
-    bg: 'bg-blue-50',
-  },
-  {
-    title: 'Farm Fresh Daily',
-    desc: 'Straight from local farms',
-    iconPath: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
-    iconColor: 'text-emerald-600',
-    bg: 'bg-emerald-50',
-  },
-  {
-    title: 'Quality Assured',
-    desc: 'Every item inspected & certified',
-    iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-    iconColor: 'text-amber-600',
-    bg: 'bg-amber-50',
-  },
-  {
-    title: 'Secure Payment',
-    desc: '100% safe & encrypted checkout',
-    iconPath: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
-    iconColor: 'text-violet-600',
-    bg: 'bg-violet-50',
-  },
+  { title: 'Express Delivery', desc: 'Same-day delivery available', iconPath: 'M13 10V3L4 14h7v7l9-11h-7z', color: 'text-blue-600', bg: 'bg-blue-50' },
+  { title: 'Farm Fresh Daily', desc: 'Straight from local farms', iconPath: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', color: 'text-emerald-600', bg: 'bg-emerald-50' },
+  { title: 'Quality Assured', desc: 'Every item inspected & certified', iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', color: 'text-amber-600', bg: 'bg-amber-50' },
+  { title: 'Secure Payment', desc: '100% safe & encrypted checkout', iconPath: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z', color: 'text-violet-600', bg: 'bg-violet-50' },
 ];
 
 const weeklyDeals = [
@@ -741,38 +708,10 @@ const weeklyDeals = [
 ];
 
 const qualityPromises = [
-  {
-    title: 'Fresh Daily Stock',
-    desc: 'We restock every morning with the freshest produce sourced directly from local farms and trusted suppliers.',
-    iconPath: 'M4 16s1-1 2-1 3 2 4 2 3-2 4-2 2 1 2 1V4s-1 1-2 1-3-2-4-2-3 2-4 2-2-1-2-1z',
-    iconBg: 'bg-emerald-100',
-    iconColor: 'text-emerald-600',
-    hoverBg: 'rgba(209,250,229,0.4)',
-  },
-  {
-    title: 'Quality Checked',
-    desc: 'Every product passes rigorous quality inspection before it reaches your cart — no compromises on freshness.',
-    iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-    iconBg: 'bg-blue-100',
-    iconColor: 'text-blue-600',
-    hoverBg: 'rgba(219,234,254,0.4)',
-  },
-  {
-    title: 'Hygienic Packaging',
-    desc: 'All items are packed in food-safe, hygienic packaging to maintain freshness and safety from store to door.',
-    iconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
-    iconBg: 'bg-amber-100',
-    iconColor: 'text-amber-600',
-    hoverBg: 'rgba(254,243,199,0.4)',
-  },
-  {
-    title: 'Fast Delivery',
-    desc: 'Express delivery ensures your groceries arrive fresh, on time, and in perfect condition — every order.',
-    iconPath: 'M13 10V3L4 14h7v7l9-11h-7z',
-    iconBg: 'bg-violet-100',
-    iconColor: 'text-violet-600',
-    hoverBg: 'rgba(237,233,254,0.4)',
-  },
+  { title: 'Fresh Daily Stock', desc: 'We restock every morning with the freshest produce sourced directly from local farms.', iconPath: 'M4 16s1-1 2-1 3 2 4 2 3-2 4-2 2 1 2 1V4s-1 1-2 1-3-2-4-2-3 2-4 2-2-1-2-1z', iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600', hoverBg: 'rgba(209,250,229,0.4)' },
+  { title: 'Quality Checked', desc: 'Every product passes rigorous quality inspection before it reaches your cart.', iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', iconBg: 'bg-blue-100', iconColor: 'text-blue-600', hoverBg: 'rgba(219,234,254,0.4)' },
+  { title: 'Hygienic Packaging', desc: 'All items are packed in food-safe packaging to maintain freshness and safety.', iconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4', iconBg: 'bg-amber-100', iconColor: 'text-amber-600', hoverBg: 'rgba(254,243,199,0.4)' },
+  { title: 'Fast Delivery', desc: 'Express delivery ensures your groceries arrive fresh, on time, every order.', iconPath: 'M13 10V3L4 14h7v7l9-11h-7z', iconBg: 'bg-violet-100', iconColor: 'text-violet-600', hoverBg: 'rgba(237,233,254,0.4)' },
 ];
 
 const deliveryFeatures = [
@@ -785,79 +724,19 @@ const deliveryFeatures = [
 ];
 
 const deliveryCards = [
-  {
-    title: 'Express Delivery',
-    desc: 'Get your order delivered within hours of placing it',
-    iconPath: 'M13 10V3L4 14h7v7l9-11h-7z',
-    iconBg: 'bg-blue-500/20',
-    iconColor: 'text-blue-300',
-  },
-  {
-    title: 'Live Tracking',
-    desc: 'Track your order in real-time from store to door',
-    iconPath: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z',
-    iconBg: 'bg-emerald-500/20',
-    iconColor: 'text-emerald-300',
-  },
-  {
-    title: 'Free Delivery',
-    desc: 'No delivery charges on all orders above ৳500',
-    iconPath: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-    iconBg: 'bg-amber-500/20',
-    iconColor: 'text-amber-300',
-  },
-  {
-    title: 'Contactless Safe',
-    desc: 'Contactless delivery available for your safety',
-    iconPath: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
-    iconBg: 'bg-violet-500/20',
-    iconColor: 'text-violet-300',
-  },
+  { title: 'Express Delivery', desc: 'Get your order within hours of placing it', iconPath: 'M13 10V3L4 14h7v7l9-11h-7z', iconBg: 'bg-blue-500/20', iconColor: 'text-blue-300' },
+  { title: 'Live Tracking', desc: 'Track your order in real-time from store to door', iconPath: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', iconBg: 'bg-emerald-500/20', iconColor: 'text-emerald-300' },
+  { title: 'Free Delivery', desc: 'No delivery charges on orders above ৳500', iconPath: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', iconBg: 'bg-amber-500/20', iconColor: 'text-amber-300' },
+  { title: 'Contactless Safe', desc: 'Contactless delivery available for your safety', iconPath: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z', iconBg: 'bg-violet-500/20', iconColor: 'text-violet-300' },
 ];
 
 const whyUs = [
-  {
-    title: 'Fresh Groceries Sourced Daily',
-    desc: 'We source the freshest produce every day to guarantee maximum quality and nutrition.',
-    iconPath: 'M4 16s1-1 2-1 3 2 4 2 3-2 4-2 2 1 2 1V4s-1 1-2 1-3-2-4-2-3 2-4 2-2-1-2-1z',
-    iconBg: 'bg-emerald-100',
-    iconColor: 'text-emerald-600',
-  },
-  {
-    title: 'Wide Range of Products',
-    desc: 'From fresh produce to household essentials — everything your home needs in one place.',
-    iconPath: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z',
-    iconBg: 'bg-blue-100',
-    iconColor: 'text-blue-600',
-  },
-  {
-    title: 'Smooth Online Shopping',
-    desc: 'Browse, pick, and checkout in minutes with our intuitive and fast shopping experience.',
-    iconPath: 'M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122',
-    iconBg: 'bg-violet-100',
-    iconColor: 'text-violet-600',
-  },
-  {
-    title: 'Fast Delivery Support',
-    desc: 'Quick and reliable delivery — your groceries arrive when and where you need them.',
-    iconPath: 'M13 10V3L4 14h7v7l9-11h-7z',
-    iconBg: 'bg-amber-100',
-    iconColor: 'text-amber-600',
-  },
-  {
-    title: 'Bulk Order Services',
-    desc: 'Special wholesale pricing and dedicated support for offices, restaurants, and events.',
-    iconPath: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
-    iconBg: 'bg-rose-100',
-    iconColor: 'text-rose-600',
-  },
-  {
-    title: 'Trusted Quality Assurance',
-    desc: 'Every product is inspected and certified to meet our strict quality and freshness standards.',
-    iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-    iconBg: 'bg-teal-100',
-    iconColor: 'text-teal-600',
-  },
+  { title: 'Fresh Groceries Sourced Daily', desc: 'We source the freshest produce every day for maximum quality and nutrition.', iconPath: 'M4 16s1-1 2-1 3 2 4 2 3-2 4-2 2 1 2 1V4s-1 1-2 1-3-2-4-2-3 2-4 2-2-1-2-1z', iconBg: 'bg-emerald-100', iconColor: 'text-emerald-600' },
+  { title: 'Wide Range of Products', desc: 'From fresh produce to household essentials — everything in one place.', iconPath: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z', iconBg: 'bg-blue-100', iconColor: 'text-blue-600' },
+  { title: 'Smooth Online Shopping', desc: 'Browse, pick, and checkout in minutes with our intuitive fast experience.', iconPath: 'M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122', iconBg: 'bg-violet-100', iconColor: 'text-violet-600' },
+  { title: 'Fast Delivery Support', desc: 'Quick and reliable delivery — your groceries arrive when you need them.', iconPath: 'M13 10V3L4 14h7v7l9-11h-7z', iconBg: 'bg-amber-100', iconColor: 'text-amber-600' },
+  { title: 'Bulk Order Services', desc: 'Special pricing and dedicated support for offices and restaurants.', iconPath: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10', iconBg: 'bg-rose-100', iconColor: 'text-rose-600' },
+  { title: 'Trusted Quality Assurance', desc: 'Every product is inspected and certified to meet our freshness standards.', iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', iconBg: 'bg-teal-100', iconColor: 'text-teal-600' },
 ];
 
 const appFeatures = [
@@ -870,9 +749,28 @@ const appFeatures = [
 
 <style scoped>
 .hero-gradient-text {
-  background: linear-gradient(135deg, #86efac, #4ade80);
+  background: linear-gradient(135deg, #16a34a, #2E9D63, #22c55e);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.6; transform: scale(1.2) rotate(20deg); }
+}
+
+.float-1 { animation: float 3.8s ease-in-out infinite; }
+.float-2 { animation: float 4.4s ease-in-out infinite 0.6s; }
+.float-3 { animation: float 3.6s ease-in-out infinite 1.2s; }
+.float-4 { animation: float 4.8s ease-in-out infinite 1.8s; }
+.float-5 { animation: float 4.0s ease-in-out infinite 0.9s; }
+
+.sparkle-1 { animation: sparkle 2.5s ease-in-out infinite; }
+.sparkle-2 { animation: sparkle 2s ease-in-out infinite 0.5s; }
+.sparkle-3 { animation: sparkle 3s ease-in-out infinite 1s; }
 </style>
