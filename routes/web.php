@@ -101,4 +101,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // Payments
     Route::get('/payments', [Admin\PaymentController::class, 'index'])->name('payments.index');
     Route::patch('/payments/method/{method}', [Admin\PaymentController::class, 'updateMethod'])->name('payments.method.update');
+
+    // Media Library
+    Route::get('/media', [Admin\MediaController::class, 'index'])->name('media.index');
+    Route::post('/media', [Admin\MediaController::class, 'store'])->name('media.store');
+    Route::delete('/media/{filename}', [Admin\MediaController::class, 'destroy'])->name('media.destroy');
 });
