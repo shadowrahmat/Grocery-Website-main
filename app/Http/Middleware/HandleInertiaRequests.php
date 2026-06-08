@@ -23,13 +23,40 @@ class HandleInertiaRequests extends Middleware
     {
         $cartCount = 0;
         $wishlistCount = 0;
+        $cartItems = [];
 
         if ($request->user()) {
-            $cartCount = Cart::where('user_id', $request->user()->id)->sum('quantity');
+            $rawCart = Cart::where('user_id', $request->user()->id)->with('product.images')->get();
+            $cartCount = $rawCart->sum('quantity');
             $wishlistCount = Wishlist::where('user_id', $request->user()->id)->count();
+            $cartItems = $rawCart->map(fn ($item) => [
+                'id'       => $item->id,
+                'quantity' => $item->quantity,
+                'price'    => $item->price,
+                'product'  => $item->product ? [
+                    'id'    => $item->product->id,
+                    'name'  => $item->product->name,
+                    'slug'  => $item->product->slug,
+                    'unit'  => $item->product->unit,
+                    'image' => $item->product->featured_image_url,
+                ] : null,
+            ])->values()->all();
         } else {
             $sessionId = $request->session()->getId();
-            $cartCount = Cart::where('session_id', $sessionId)->sum('quantity');
+            $rawCart = Cart::where('session_id', $sessionId)->with('product.images')->get();
+            $cartCount = $rawCart->sum('quantity');
+            $cartItems = $rawCart->map(fn ($item) => [
+                'id'       => $item->id,
+                'quantity' => $item->quantity,
+                'price'    => $item->price,
+                'product'  => $item->product ? [
+                    'id'    => $item->product->id,
+                    'name'  => $item->product->name,
+                    'slug'  => $item->product->slug,
+                    'unit'  => $item->product->unit,
+                    'image' => $item->product->featured_image_url,
+                ] : null,
+            ])->values()->all();
         }
 
         $adminAlerts = null;
@@ -53,6 +80,7 @@ class HandleInertiaRequests extends Middleware
                 ] : null,
             ],
             'cart_count' => $cartCount,
+            'cart_items' => $cartItems,
             'wishlist_count' => $wishlistCount,
             'admin_alerts' => $adminAlerts,
             'flash' => [

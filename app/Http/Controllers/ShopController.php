@@ -59,6 +59,32 @@ class ShopController extends Controller
         return Inertia::render('Shop', compact('products', 'categories', 'selectedCategory'));
     }
 
+    public function search(Request $request)
+    {
+        $q = trim($request->get('q', ''));
+        if (strlen($q) < 2) {
+            return response()->json([]);
+        }
+
+        $products = Product::with('images')
+            ->where('is_active', true)
+            ->where(function ($query) use ($q) {
+                $query->where('name', 'like', '%' . $q . '%')
+                      ->orWhere('description', 'like', '%' . $q . '%');
+            })
+            ->orderByDesc('is_featured')
+            ->limit(8)
+            ->get(['id', 'name', 'slug', 'price', 'sale_price']);
+
+        return response()->json($products->map(fn ($p) => [
+            'id'    => $p->id,
+            'name'  => $p->name,
+            'slug'  => $p->slug,
+            'price' => $p->sale_price ?? $p->price,
+            'image' => $p->featured_image_url,
+        ]));
+    }
+
     public function show(string $slug): Response
     {
         $product = Product::with(['category', 'images', 'reviews.user'])

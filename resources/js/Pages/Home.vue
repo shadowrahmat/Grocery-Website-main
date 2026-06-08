@@ -69,49 +69,80 @@
             </div>
           </div>
 
-          <!-- RIGHT: Floating product showcase -->
-          <div v-if="popularProducts?.length" class="relative hidden lg:block" style="height: 500px">
-            <!-- Large soft oval backdrop -->
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style="width: 420px; height: 380px; background: radial-gradient(ellipse, rgba(255,255,255,0.85) 0%, rgba(220,252,231,0.4) 60%, transparent 80%)"></div>
+          <!-- RIGHT: 3 elegant product cards -->
+          <div v-if="popularProducts?.length" class="hidden lg:flex flex-col gap-4 justify-center">
 
-            <!-- Sparkle decorations -->
-            <svg class="absolute top-16 left-1/2 -translate-x-8 w-6 h-6 text-yellow-400 sparkle-1" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/>
-            </svg>
-            <svg class="absolute top-28 right-12 w-4 h-4 text-yellow-300 sparkle-2" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/>
-            </svg>
-            <svg class="absolute bottom-28 left-16 w-5 h-5 text-emerald-400 sparkle-3" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/>
-            </svg>
+            <!-- Section label -->
+            <div class="flex items-center justify-between mb-1">
+              <p class="text-xs font-bold uppercase tracking-widest text-muted">Popular Right Now</p>
+              <Link href="/shop" class="text-xs font-semibold text-primary hover:underline underline-offset-2">
+                View all →
+              </Link>
+            </div>
 
-            <!-- Floating product images -->
-            <div v-for="(product, i) in popularProducts.slice(0, 5)" :key="product.id"
-              class="absolute cursor-pointer group"
-              :class="heroImgPositions[i]"
+            <!-- 3 cards -->
+            <div v-for="product in popularProducts.slice(0, 3)" :key="product.id"
+              class="flex items-center gap-4 bg-white rounded-2xl px-4 py-3.5 cursor-pointer group transition-all duration-200 hover:-translate-y-0.5"
+              style="box-shadow: 0 2px 16px rgba(46,157,99,0.07); border: 1px solid rgba(232,245,238,0.9)"
               @click="router.get(`/shop/${product.slug}`)">
-              <div :class="`float-${i + 1}`">
+
+              <!-- Product image -->
+              <div class="w-16 h-16 rounded-xl bg-[#f5fbf7] flex items-center justify-center shrink-0 overflow-hidden">
                 <img
                   :src="product.featured_image_url || '/images/placeholder.jpg'"
                   :alt="product.name"
-                  class="object-contain group-hover:scale-110 transition-transform duration-300"
-                  :class="heroImgSizes[i]"
-                  style="filter: drop-shadow(0 12px 24px rgba(0,0,0,0.15))"
+                  class="w-full h-full object-contain p-1 group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
+
+              <!-- Info -->
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold text-charcoal text-sm leading-snug line-clamp-1 group-hover:text-primary transition-colors">
+                  {{ product.name }}
+                </p>
+                <p v-if="product.unit" class="text-xs text-muted mt-0.5">{{ product.unit }}</p>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-sm font-bold text-primary">৳{{ product.sale_price || product.price }}</span>
+                  <span v-if="product.sale_price && product.sale_price < product.price"
+                    class="text-xs text-muted line-through">৳{{ product.price }}</span>
+                  <span v-if="product.discount_percent > 0"
+                    class="text-[10px] font-bold text-white px-1.5 py-0.5 rounded-full"
+                    style="background: var(--color-orange)">
+                    -{{ product.discount_percent }}%
+                  </span>
+                </div>
+              </div>
+
+              <!-- Add to cart -->
+              <button @click.stop="addToCart(product)" :disabled="adding === product.id"
+                class="w-8 h-8 rounded-xl flex items-center justify-center text-white shrink-0 transition-all hover:scale-110 disabled:opacity-50"
+                style="background: linear-gradient(135deg, #2E9D63, #1B5E3B)">
+                <svg v-if="adding !== product.id" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                </svg>
+                <svg v-else class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                </svg>
+              </button>
             </div>
 
-            <!-- 30 MIN Delivery badge -->
-            <div class="absolute bottom-14 right-8 bg-white rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3">
-              <div class="w-9 h-9 bg-amber-400 rounded-xl flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5v-5l-2.28 2.28C7.81 18 6 15.21 6 12c0-4.08 3.05-7.44 7-7.93V2.05z"/>
+            <!-- Delivery badge -->
+            <div class="flex items-center gap-3 bg-white rounded-2xl px-4 py-3 mt-1"
+              style="border: 1px solid rgba(232,245,238,0.9); box-shadow: 0 2px 12px rgba(46,157,99,0.06)">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"/>
                 </svg>
               </div>
               <div>
-                <p class="text-sm font-extrabold text-charcoal leading-tight">30 MIN</p>
-                <p class="text-xs text-muted font-medium">Delivery</p>
+                <p class="text-xs font-bold text-charcoal">Express Delivery</p>
+                <p class="text-[10px] text-muted">Delivered to your door in 30 min</p>
+              </div>
+              <div class="ml-auto text-right">
+                <p class="text-xs font-bold text-primary">FREE</p>
+                <p class="text-[10px] text-muted">above ৳500</p>
               </div>
             </div>
           </div>
@@ -665,20 +696,6 @@ function addToCart(product) {
   });
 }
 
-const heroImgPositions = [
-  'top-6 left-4',
-  'top-2 right-10',
-  'top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2',
-  'bottom-14 left-8',
-  'bottom-6 right-6',
-];
-const heroImgSizes = [
-  'w-28 h-28',
-  'w-32 h-32',
-  'w-40 h-40',
-  'w-24 h-24',
-  'w-28 h-28',
-];
 
 const heroTrust = [
   { title: 'Fast Delivery', sub: '30 min delivery', icon: 'M13 10V3L4 14h7v7l9-11h-7z', bg: 'bg-blue-50', color: 'text-blue-600' },

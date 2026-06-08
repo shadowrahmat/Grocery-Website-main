@@ -17,6 +17,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Shop
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
+Route::get('/search', [ShopController::class, 'search'])->name('search');
 Route::get('/shop/{slug}', [ShopController::class, 'show'])->name('product.show');
 
 // Cart
